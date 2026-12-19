@@ -1,17 +1,136 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowRight,
-  Handshake,
   GraduationCap,
   Code2,
+  Handshake,
+  Clapperboard,
   Rocket,
-  Film,
-  Calendar,
+  CalendarCheck,
 } from 'lucide-react'
 
+interface CollabLeafCategory {
+  id: string
+  title: string
+  side: 'left' | 'right'
+  cx: number
+  cy: number
+  rot: number
+  gradId: string
+  accentColor: string
+  stemPath: string
+  nodePos: { cx: number; cy: number }
+  mobileClass: string
+  icon: typeof GraduationCap
+  posX: string
+  posY: string
+}
+
+const COLLAB_CATEGORIES: CollabLeafCategory[] = [
+  {
+    id: 'educational-institutions',
+    title: 'Educational\nInstitutions',
+    side: 'left',
+    cx: 212,
+    cy: 96,
+    rot: 24,
+    gradId: 'petalGradEdu',
+    accentColor: '#0ea5e9',
+    stemPath: '',
+    nodePos: { cx: 0, cy: 0 },
+    mobileClass: 'collab-mobile-petal-1',
+    icon: GraduationCap,
+    posX: '30.29%',
+    posY: '23.41%',
+  },
+  {
+    id: 'business-partners',
+    title: 'Business\nPartners',
+    side: 'left',
+    cx: 174,
+    cy: 196,
+    rot: 0,
+    gradId: 'petalGradBiz',
+    accentColor: '#0284c7',
+    stemPath: '',
+    nodePos: { cx: 0, cy: 0 },
+    mobileClass: 'collab-mobile-petal-2',
+    icon: Handshake,
+    posX: '24.86%',
+    posY: '47.80%',
+  },
+  {
+    id: 'startup-ecosystem',
+    title: 'Startup\nEcosystem',
+    side: 'left',
+    cx: 212,
+    cy: 296,
+    rot: -24,
+    gradId: 'petalGradStartup',
+    accentColor: '#10b981',
+    stemPath: '',
+    nodePos: { cx: 0, cy: 0 },
+    mobileClass: 'collab-mobile-petal-3',
+    icon: Rocket,
+    posX: '30.29%',
+    posY: '72.20%',
+  },
+  {
+    id: 'technology-partners',
+    title: 'Technology\nPartners',
+    side: 'right',
+    cx: 488,
+    cy: 96,
+    rot: -24,
+    gradId: 'petalGradTech',
+    accentColor: '#22c55e',
+    stemPath: '',
+    nodePos: { cx: 0, cy: 0 },
+    mobileClass: 'collab-mobile-petal-4',
+    icon: Code2,
+    posX: '69.71%',
+    posY: '23.41%',
+  },
+  {
+    id: 'media-partners',
+    title: 'Media\nPartners',
+    side: 'right',
+    cx: 526,
+    cy: 196,
+    rot: 0,
+    gradId: 'petalGradMedia',
+    accentColor: '#16a34a',
+    stemPath: '',
+    nodePos: { cx: 0, cy: 0 },
+    mobileClass: 'collab-mobile-petal-5',
+    icon: Clapperboard,
+    posX: '75.14%',
+    posY: '47.80%',
+  },
+  {
+    id: 'event-organizers',
+    title: 'Event\nOrganizers',
+    side: 'right',
+    cx: 488,
+    cy: 296,
+    rot: 24,
+    gradId: 'petalGradEvent',
+    accentColor: '#84cc16',
+    stemPath: '',
+    nodePos: { cx: 0, cy: 0 },
+    mobileClass: 'collab-mobile-petal-6',
+    icon: CalendarCheck,
+    posX: '69.71%',
+    posY: '72.20%',
+  },
+]
+
 export default function CollaborationSection() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
+
   const clientCollaborations = [
     {
       slug: 'swekas-luxe',
@@ -54,1144 +173,367 @@ export default function CollaborationSection() {
   return (
     <>
       {/* ========================================================
-          1. OUR COLLABORATIONS (INTERACTIVE REACT & SVG SECTION)
+          1. COLLABORATION MODELS (CLEAN WHITE SECTION)
           ======================================================== */}
       <section
         id="collaboration"
-        className="collab-models-section"
-        aria-label="Collaboration Models & Synergy Network"
+        className="collab-models-section collab-poster-section"
+        aria-label="Our Collaborations"
       >
-        {/* Top-Left layered cyan/blue/green organic ribbon wave */}
-        <div className="collab-corner-decor-tl" aria-hidden="true">
-          <svg
-            viewBox="0 0 380 280"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="collab-decor-svg"
-          >
-            <defs>
-              <linearGradient id="tl-wave-cyan" x1="0" y1="0" x2="1" y2="0.8">
-                <stop offset="0%" stopColor="#0284c7" stopOpacity="0.82" />
-                <stop offset="45%" stopColor="#00c9f2" stopOpacity="0.58" />
-                <stop offset="100%" stopColor="#00c9f2" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="tl-wave-green" x1="0" y1="0" x2="0.9" y2="0.9">
-                <stop offset="0%" stopColor="#16a34a" stopOpacity="0.88" />
-                <stop offset="50%" stopColor="#84cc16" stopOpacity="0.62" />
-                <stop offset="100%" stopColor="#84cc16" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="tl-wave-soft" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M -20 -20 L 290 -20 C 230 95, 115 105, 55 180 C 20 225, -10 240, -20 265 Z"
-              fill="url(#tl-wave-soft)"
-            />
-            <path
-              d="M -20 -20 L 200 -20 C 175 65, 110 85, 50 155 C 15 195, -5 215, -20 230 Z"
-              fill="url(#tl-wave-cyan)"
-            />
-            <path
-              d="M -20 -15 C 65 5, 120 45, 78 102 C 42 152, 5 150, -20 195 Z"
-              fill="url(#tl-wave-green)"
-            />
-            {/* Small floating green accent leaf near top-left */}
-            <path
-              d="M 105 148 C 118 128, 134 122, 146 122 C 142 138, 126 148, 105 148 Z"
-              fill="#65a30d"
-              opacity="0.72"
-            />
-          </svg>
-        </div>
+        {/* Subtle organic corner ribbons & soft white ambient tint (no poster box) */}
+        <svg
+          className="collab-corner-wave collab-corner-wave-tl"
+          viewBox="0 0 360 220"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="collabWaveTL1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.22" />
+              <stop offset="60%" stopColor="#22d3ee" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="collabWaveTL2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#65a30d" stopOpacity="0.18" />
+              <stop offset="65%" stopColor="#a3e635" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M0 0 H240 C175 65, 95 105, 0 185 Z" fill="url(#collabWaveTL1)" />
+          <path d="M0 0 H155 C120 75, 58 130, 0 165 Z" fill="url(#collabWaveTL2)" />
+        </svg>
 
-        {/* Top-Right cyan dot matrix grid + floating blurred leaf */}
-        <div className="collab-corner-decor-tr" aria-hidden="true">
-          <svg viewBox="0 0 180 120" fill="none" className="collab-decor-svg">
-            {[0, 1, 2, 3, 4, 5, 6].map((col) =>
-              [0, 1, 2, 3].map((row) => {
-                const colFade = (col + 1) / 7
-                const rowFade = (4 - row) / 4
-                return (
-                  <circle
-                    key={`tr-${col}-${row}`}
-                    cx={16 + col * 23}
-                    cy={12 + row * 20}
-                    r={2.8 + col * 0.12}
-                    fill="#0ea5e9"
-                    opacity={Math.max(0.14, colFade * rowFade * 0.72)}
-                  />
-                )
-              })
-            )}
-            <path
-              d="M 38 110 C 48 92, 65 86, 78 88 C 72 104, 56 112, 38 110 Z"
-              fill="#84cc16"
-              opacity="0.65"
-            />
-          </svg>
-        </div>
+        <svg
+          className="collab-corner-wave collab-corner-wave-br"
+          viewBox="0 0 380 230"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="collabWaveBR1" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor="#0284c7" stopOpacity="0.2" />
+              <stop offset="60%" stopColor="#38bdf8" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="collabWaveBR2" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor="#65a30d" stopOpacity="0.2" />
+              <stop offset="65%" stopColor="#84cc16" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M380 230 H120 C195 160, 285 115, 380 35 Z" fill="url(#collabWaveBR1)" />
+          <path d="M380 230 H215 C255 150, 318 95, 380 65 Z" fill="url(#collabWaveBR2)" />
+        </svg>
 
-        {/* Bottom-Left cyan dot matrix grid + small crisp green leaf */}
-        <div className="collab-corner-decor-bl" aria-hidden="true">
-          <svg viewBox="0 0 210 120" fill="none" className="collab-decor-svg">
-            {[0, 1, 2, 3, 4, 5, 6].map((col) =>
-              [0, 1, 2, 3].map((row) => {
-                const colFade = (7 - col) / 7
-                const rowFade = (row + 1) / 4
-                return (
-                  <circle
-                    key={`bl-${col}-${row}`}
-                    cx={16 + col * 23}
-                    cy={26 + row * 20}
-                    r={2.8 + (6 - col) * 0.12}
-                    fill="#38bdf8"
-                    opacity={Math.max(0.14, colFade * rowFade * 0.65)}
-                  />
-                )
-              })
-            )}
-            <path
-              d="M 164 18 C 176 4, 192 2, 202 8 C 194 22, 178 24, 164 18 Z"
-              fill="#65a30d"
-              opacity="0.75"
-            />
-          </svg>
-        </div>
-
-        {/* Bottom-Right layered cyan/blue/green organic ribbon wave */}
-        <div className="collab-corner-decor-br" aria-hidden="true">
-          <svg
-            viewBox="0 0 420 280"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="collab-decor-svg"
-          >
-            <defs>
-              <linearGradient id="br-wave-cyan" x1="1" y1="1" x2="0" y2="0.2">
-                <stop offset="0%" stopColor="#0284c7" stopOpacity="0.82" />
-                <stop offset="50%" stopColor="#00c9f2" stopOpacity="0.52" />
-                <stop offset="100%" stopColor="#00c9f2" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="br-wave-green" x1="1" y1="1" x2="0.1" y2="0.1">
-                <stop offset="0%" stopColor="#16a34a" stopOpacity="0.85" />
-                <stop offset="55%" stopColor="#84cc16" stopOpacity="0.58" />
-                <stop offset="100%" stopColor="#84cc16" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="br-wave-soft" x1="1" y1="1" x2="0" y2="0">
-                <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M 440 300 L 70 300 C 135 205, 250 185, 325 110 C 375 60, 410 35, 440 20 Z"
-              fill="url(#br-wave-soft)"
-            />
-            <path
-              d="M 440 300 L 155 300 C 195 215, 275 185, 345 115 C 385 75, 415 65, 440 50 Z"
-              fill="url(#br-wave-cyan)"
-            />
-            <path
-              d="M 440 300 L 250 300 C 260 225, 315 160, 395 115 C 415 104, 430 98, 440 92 Z"
-              fill="url(#br-wave-green)"
-            />
-            <path
-              d="M 102 222 C 114 210, 128 212, 138 226 C 122 232, 108 232, 102 222 Z"
-              fill="#65a30d"
-              opacity="0.78"
-            />
-          </svg>
-        </div>
-
-        <div className="collab-container">
-          {/* Top Pill Badge with flanking divider lines */}
-          <div className="collab-badge-row">
-            <span className="collab-badge-line left" aria-hidden="true" />
-            <div className="collab-pill-badge">
-              <Handshake size={16} className="collab-badge-icon" />
-              <span>Our Collaborations</span>
+        <div className="container collab-poster-container">
+          {/* Top Header */}
+          <div className="collab-poster-header">
+            <div className="collab-poster-eyebrow-row">
+              <span className="collab-poster-eyebrow-line collab-line-cyan" aria-hidden="true" />
+              <span className="collab-poster-eyebrow-pill">
+                <Handshake size={16} strokeWidth={2.2} className="collab-eyebrow-icon" />
+                <span>Our Collaborations</span>
+              </span>
+              <span className="collab-poster-eyebrow-line collab-line-green" aria-hidden="true" />
             </div>
-            <span className="collab-badge-line right" aria-hidden="true" />
-          </div>
 
-          {/* Main Title & Subtitle */}
-          <div className="collab-header-text">
-            <h2 className="collab-main-title">
-              Building Strong <span className="collab-accent-blue">Partnerships.</span><br />
-              Creating Greater <span className="collab-accent-green">Impact.</span>
+            <h2 className="collab-poster-title">
+              Building Strong <span className="collab-title-blue">Partnerships.</span>
+              <br />
+              Creating Greater <span className="collab-title-green">Impact.</span>
             </h2>
-            <p className="collab-subtitle">
+
+            <p className="collab-poster-subtitle">
               Together, we connect ideas, technology and talent to build a smarter digital future.
             </p>
           </div>
 
-          {/* 3-Column Synergy Row: Left Block | Center Six-Leaf Flower | Right Block */}
-          <div className="collab-synergy-grid">
-            {/* Left Column: Together We Grow */}
-            <div className="collab-side-card left-card">
-              <h3 className="collab-side-title">
-                Together<br />
-                We <span className="collab-side-gradient-blue">Grow</span>
+          {/* Main Stage: Together We Grow | Leaf Ecosystem | Let's Build What's Next */}
+          <div className="collab-poster-stage">
+            {/* Left Side Copy */}
+            <div className="collab-side-copy collab-side-left">
+              <h3 className="collab-side-heading">
+                Together
+                <br />
+                We <span className="collab-word-grow">Grow</span>
               </h3>
-              <div className="collab-side-divider left-divider" aria-hidden="true" />
+              <span className="collab-side-rule collab-rule-left" aria-hidden="true" />
               <p className="collab-side-desc">
                 Partner with THENAM to unlock new opportunities and drive innovation.
               </p>
             </div>
 
-            {/* Center Column: Six-Leaf Partnership Flower & Concentric Ripples */}
-            <div className="collab-synergy-canvas-wrap">
-              <div className="collab-synergy-canvas" role="region" aria-label="Synergy Partner Network">
-                {/* Floor Perspective Ripple Rings & Glowing Network Threads (SVG) */}
+            {/* Center 6-Petal Rosette & Orbital Connections */}
+            <div className="collab-leaf-constellation">
+              {/* Desktop & Tablet Circular 6-Petal Rosette */}
+              <div className="collab-rosette-stage">
                 <svg
-                  className="collab-floor-svg"
-                  viewBox="0 0 600 460"
+                  className="collab-rosette-svg"
+                  viewBox="0 0 700 410"
                   fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  preserveAspectRatio="xMidYMid meet"
                   aria-hidden="true"
                 >
                   <defs>
-                    <radialGradient id="coreAuraLeft" cx="42%" cy="46%" r="36%">
-                      <stop offset="0%" stopColor="#00c9f2" stopOpacity="0.45" />
-                      <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.16" />
-                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-                    </radialGradient>
-                    <radialGradient id="coreAuraRight" cx="58%" cy="46%" r="36%">
-                      <stop offset="0%" stopColor="#84cc16" stopOpacity="0.42" />
-                      <stop offset="55%" stopColor="#22c55e" stopOpacity="0.16" />
-                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-                    </radialGradient>
-                    <radialGradient id="floorMistGrad" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#00c9f2" stopOpacity="0.28" />
-                      <stop offset="45%" stopColor="#22c55e" stopOpacity="0.18" />
-                      <stop offset="80%" stopColor="#84cc16" stopOpacity="0.06" />
-                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-                    </radialGradient>
-                    <linearGradient id="floorRingGradient" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#00c9f2" stopOpacity="0.8" />
-                      <stop offset="50%" stopColor="#10b981" stopOpacity="0.65" />
-                      <stop offset="100%" stopColor="#84cc16" stopOpacity="0.8" />
-                    </linearGradient>
-                    <linearGradient id="floorRingOuterGradient" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#00c9f2" stopOpacity="0.35" />
-                      <stop offset="50%" stopColor="#22c55e" stopOpacity="0.3" />
-                      <stop offset="100%" stopColor="#84cc16" stopOpacity="0.35" />
-                    </linearGradient>
-                    <linearGradient id="netLeftGlow" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#00c9f2" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#0284c7" stopOpacity="0.2" />
-                    </linearGradient>
-                    <linearGradient id="netRightGlow" x1="1" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#84cc16" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#16a34a" stopOpacity="0.2" />
-                    </linearGradient>
-                    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
-                      <feGaussianBlur stdDeviation="8" />
-                    </filter>
-                  </defs>
-
-                  {/* Soft Dual-Tone Ambient Glow Behind the Flower */}
-                  <circle cx="245" cy="205" r="165" fill="url(#coreAuraLeft)" filter="url(#glowSoft)" />
-                  <circle cx="355" cy="205" r="165" fill="url(#coreAuraRight)" filter="url(#glowSoft)" />
-
-                  {/* Floor Perspective Ambient Mist & Concentric Ripple Rings */}
-                  <ellipse cx="300" cy="336" rx="292" ry="96" fill="url(#floorMistGrad)" />
-                  <ellipse cx="300" cy="336" rx="284" ry="78" stroke="url(#floorRingOuterGradient)" strokeWidth="1.5" />
-                  <ellipse cx="300" cy="336" rx="242" ry="64" stroke="url(#floorRingGradient)" strokeWidth="2.1" opacity="0.72" />
-                  <ellipse cx="300" cy="336" rx="194" ry="49" stroke="url(#floorRingGradient)" strokeWidth="2.4" opacity="0.88" />
-                  <ellipse cx="300" cy="336" rx="142" ry="34" fill="rgba(0, 201, 242, 0.14)" stroke="url(#floorRingGradient)" strokeWidth="1.8" opacity="0.85" />
-
-                  {/* Organic Glowing Network Connections & Nodes peeking between Petals */}
-                  <path d="M 300 205 Q 230 140 165 82" stroke="url(#netLeftGlow)" strokeWidth="1.6" opacity="0.7" />
-                  <path d="M 300 205 Q 200 202 105 198" stroke="url(#netLeftGlow)" strokeWidth="1.6" opacity="0.7" />
-                  <path d="M 300 205 Q 235 280 175 342" stroke="url(#netLeftGlow)" strokeWidth="1.6" opacity="0.7" />
-
-                  <path d="M 300 205 Q 370 140 435 82" stroke="url(#netRightGlow)" strokeWidth="1.6" opacity="0.7" />
-                  <path d="M 300 205 Q 400 202 495 198" stroke="url(#netRightGlow)" strokeWidth="1.6" opacity="0.7" />
-                  <path d="M 300 205 Q 365 280 425 342" stroke="url(#netRightGlow)" strokeWidth="1.6" opacity="0.7" />
-
-                  {/* Network Nodes along Intersections */}
-                  <circle cx="222" cy="140" r="4" fill="#00c9f2" opacity="0.75" />
-                  <circle cx="204" cy="248" r="3.5" fill="#0284c7" opacity="0.7" />
-                  <circle cx="378" cy="140" r="4" fill="#84cc16" opacity="0.75" />
-                  <circle cx="396" cy="248" r="3.5" fill="#16a34a" opacity="0.7" />
-
-                  {/* Decorative Floating Micro-Leaves around Flower */}
-                  <path d="M 55 128 C 66 112, 82 108, 92 110 C 86 124, 72 130, 55 128 Z" fill="#65a30d" opacity="0.85" />
-                  <path d="M 515 112 C 526 98, 540 94, 550 98 C 542 112, 528 118, 515 112 Z" fill="#84cc16" opacity="0.85" />
-                  <path d="M 532 280 C 542 268, 555 266, 563 271 C 556 283, 544 287, 532 280 Z" fill="#65a30d" opacity="0.8" />
-                </svg>
-
-                {/* Shared SVG Gradients and Outer Glows for Plump Leaf Petals */}
-                <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-                  <defs>
-                    <linearGradient id="petalBorderLeftTop" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#00b4f2" />
-                      <stop offset="55%" stopColor="#00c9f2" />
-                      <stop offset="100%" stopColor="#10b981" />
-                    </linearGradient>
-                    <linearGradient id="petalBorderLeftMid" x1="0%" y1="50%" x2="100%" y2="50%">
-                      <stop offset="0%" stopColor="#00c9f2" />
-                      <stop offset="65%" stopColor="#0284c7" />
-                      <stop offset="100%" stopColor="#10b981" />
-                    </linearGradient>
-                    <linearGradient id="petalBorderLeftBottom" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#00c9f2" />
+                    {/* Orbital ring & elliptical base halo gradients */}
+                    <linearGradient id="orbitalRingGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stopColor="#0ea5e9" />
                       <stop offset="50%" stopColor="#10b981" />
                       <stop offset="100%" stopColor="#84cc16" />
                     </linearGradient>
-                    <linearGradient id="petalBorderRightTop" x1="100%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#a3e635" />
-                      <stop offset="55%" stopColor="#65a30d" />
-                      <stop offset="100%" stopColor="#10b981" />
-                    </linearGradient>
-                    <linearGradient id="petalBorderRightMid" x1="100%" y1="50%" x2="0%" y2="50%">
-                      <stop offset="0%" stopColor="#84cc16" />
-                      <stop offset="65%" stopColor="#22c55e" />
-                      <stop offset="100%" stopColor="#10b981" />
-                    </linearGradient>
-                    <linearGradient id="petalBorderRightBottom" x1="100%" y1="100%" x2="0%" y2="0%">
-                      <stop offset="0%" stopColor="#84cc16" />
-                      <stop offset="55%" stopColor="#22c55e" />
-                      <stop offset="100%" stopColor="#00c9f2" />
+
+                    <linearGradient id="baseEllipseGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.06" />
+                      <stop offset="25%" stopColor="#0ea5e9" stopOpacity="0.34" />
+                      <stop offset="50%" stopColor="#10b981" stopOpacity="0.36" />
+                      <stop offset="75%" stopColor="#84cc16" stopOpacity="0.34" />
+                      <stop offset="100%" stopColor="#a3e635" stopOpacity="0.06" />
                     </linearGradient>
 
-                    <linearGradient id="petalFillLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#e0f7fe" />
-                      <stop offset="48%" stopColor="#ffffff" />
-                      <stop offset="100%" stopColor="#ecfdf5" />
+                    {/* Glossy liquid-glass specular & inner facet highlights */}
+                    <linearGradient id="petalSpecularGloss" x1="-88" y1="-52" x2="60" y2="10" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.65" />
+                      <stop offset="55%" stopColor="#ffffff" stopOpacity="0.2" />
+                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
                     </linearGradient>
-                    <linearGradient id="petalFillRight" x1="100%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#f2fce2" />
-                      <stop offset="48%" stopColor="#ffffff" />
-                      <stop offset="100%" stopColor="#ecfdf5" />
+                    <linearGradient id="petalSpecularGlossRight" x1="88" y1="-52" x2="-60" y2="10" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.65" />
+                      <stop offset="55%" stopColor="#ffffff" stopOpacity="0.2" />
+                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                    </linearGradient>
+                    <linearGradient id="petalInnerFacet" x1="-70" y1="-44" x2="70" y2="44" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.3" />
+                      <stop offset="55%" stopColor="#ffffff" stopOpacity="0.08" />
+                      <stop offset="100%" stopColor="#042f2e" stopOpacity="0.08" />
                     </linearGradient>
 
-                    <filter id="petalGlowLeft" x="-25%" y="-25%" width="150%" height="150%">
-                      <feDropShadow dx="-2" dy="6" stdDeviation="8" floodColor="#00c9f2" floodOpacity="0.32" />
+                    {/* 6 Vibrant Rich Cyan-Blue (Left) & Emerald-Lime (Right) Petal Surfaces */}
+                    <linearGradient id="petalGradEdu" x1="-94" y1="-48" x2="94" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#00b4ff" stopOpacity="0.95" />
+                      <stop offset="50%" stopColor="#0284c7" stopOpacity="0.93" />
+                      <stop offset="100%" stopColor="#075985" stopOpacity="0.96" />
+                    </linearGradient>
+                    <linearGradient id="petalGradBiz" x1="-94" y1="-48" x2="94" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.95" />
+                      <stop offset="52%" stopColor="#0369a1" stopOpacity="0.94" />
+                      <stop offset="100%" stopColor="#0c4a6e" stopOpacity="0.97" />
+                    </linearGradient>
+                    <linearGradient id="petalGradStartup" x1="-94" y1="-48" x2="94" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.94" />
+                      <stop offset="50%" stopColor="#0284c7" stopOpacity="0.93" />
+                      <stop offset="100%" stopColor="#0369a1" stopOpacity="0.96" />
+                    </linearGradient>
+                    <linearGradient id="petalGradTech" x1="94" y1="-48" x2="-94" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#a3e635" stopOpacity="0.95" />
+                      <stop offset="50%" stopColor="#16a34a" stopOpacity="0.93" />
+                      <stop offset="100%" stopColor="#065f46" stopOpacity="0.96" />
+                    </linearGradient>
+                    <linearGradient id="petalGradMedia" x1="94" y1="-48" x2="-94" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#84cc16" stopOpacity="0.95" />
+                      <stop offset="50%" stopColor="#15803d" stopOpacity="0.94" />
+                      <stop offset="100%" stopColor="#064e3b" stopOpacity="0.97" />
+                    </linearGradient>
+                    <linearGradient id="petalGradEvent" x1="94" y1="-48" x2="-94" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#bef264" stopOpacity="0.94" />
+                      <stop offset="52%" stopColor="#22c55e" stopOpacity="0.93" />
+                      <stop offset="100%" stopColor="#047857" stopOpacity="0.96" />
+                    </linearGradient>
+
+                    {/* Luminous Cyan & Lime-Emerald Outlines */}
+                    <linearGradient id="petalRimLeft" x1="-100" y1="-45" x2="94" y2="45" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#7ef3ff" />
+                      <stop offset="55%" stopColor="#00c9ff" />
+                      <stop offset="100%" stopColor="#10b981" />
+                    </linearGradient>
+                    <linearGradient id="petalRimRight" x1="100" y1="-45" x2="-94" y2="45" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#d9f99d" />
+                      <stop offset="55%" stopColor="#84cc16" />
+                      <stop offset="100%" stopColor="#10b981" />
+                    </linearGradient>
+
+                    <filter id="petalGlassShadow" x="-25%" y="-25%" width="150%" height="150%">
+                      <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#0b2545" floodOpacity="0.18" />
                     </filter>
-                    <filter id="petalGlowRight" x="-25%" y="-25%" width="150%" height="150%">
-                      <feDropShadow dx="2" dy="6" stdDeviation="8" floodColor="#84cc16" floodOpacity="0.32" />
+                    <filter id="petalActiveShadow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="10" stdDeviation="11" floodColor="#0284c7" floodOpacity="0.32" />
+                    </filter>
+                    <filter id="orbitalNodeGlow" x="-120%" y="-120%" width="340%" height="340%">
+                      <feGaussianBlur stdDeviation="2.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
                     </filter>
                   </defs>
+
+                  {/* Soft Elliptical Orbital Halo Rings Beneath the Ecosystem */}
+                  <ellipse
+                    cx="350"
+                    cy="340"
+                    rx="250"
+                    ry="34"
+                    fill="url(#baseEllipseGrad)"
+                    fillOpacity="0.22"
+                    stroke="url(#baseEllipseGrad)"
+                    strokeWidth="1.4"
+                  />
+                  <ellipse
+                    cx="350"
+                    cy="340"
+                    rx="185"
+                    ry="22"
+                    fill="none"
+                    stroke="url(#baseEllipseGrad)"
+                    strokeWidth="1.2"
+                    strokeOpacity="0.7"
+                  />
+
+                  {/* Six Slim, Elongated, Pointed Botanical Leaf Petals */}
+                  {COLLAB_CATEGORIES.map((cat) => {
+                    const isActive = hoveredId === cat.id
+                    const isDimmed = hoveredId !== null && !isActive
+                    const isRight = cat.side === 'right'
+
+                    const bodyPath = isRight
+                      ? 'M 92 -14 C 54 -40, -14 -44, -68 -18 C -86 -8, -86 14, -68 24 C -16 48, 42 32, 92 -14 Z'
+                      : 'M -92 -14 C -54 -40, 14 -44, 68 -18 C 86 -8, 86 14, 68 24 C 16 48, -42 32, -92 -14 Z'
+
+                    const facetPath = isRight
+                      ? 'M 76 -11 C 44 -32, -12 -36, -56 -14 C -70 -6, -70 10, -56 18 C -14 38, 36 25, 76 -11 Z'
+                      : 'M -76 -11 C -44 -32, 12 -36, 56 -14 C 70 -6, 70 10, 56 18 C 14 38, -36 25, -76 -11 Z'
+
+                    const glossPath = isRight
+                      ? 'M 80 -12 C 46 -34, -10 -36, -56 -16 C -16 -26, 38 -24, 80 -12 Z'
+                      : 'M -80 -12 C -46 -34, 10 -36, 56 -16 C 16 -26, -38 -24, -80 -12 Z'
+
+                    return (
+                      <g
+                        key={cat.id}
+                        transform={`translate(${cat.cx}, ${cat.cy}) rotate(${cat.rot})`}
+                        className={`collab-svg-petal-group ${isActive ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''}`}
+                      >
+                        <g
+                          filter={isActive ? 'url(#petalActiveShadow)' : 'url(#petalGlassShadow)'}
+                          className="collab-svg-petal-shape"
+                        >
+                          {/* Primary white/translucent asymmetrical pointed leaf petal */}
+                          <path
+                            d={bodyPath}
+                            fill={`url(#${cat.gradId})`}
+                            stroke={isRight ? 'url(#petalRimRight)' : 'url(#petalRimLeft)'}
+                            strokeOpacity={isActive ? 1 : 0.9}
+                            strokeWidth={isActive ? 2.8 : 2.2}
+                          />
+
+                          {/* Secondary layered frosted glass facet */}
+                          <path
+                            d={facetPath}
+                            fill="url(#petalInnerFacet)"
+                            stroke="#ffffff"
+                            strokeOpacity={isActive ? 0.75 : 0.55}
+                            strokeWidth="1"
+                          />
+
+                          {/* Top glossy liquid-glass highlight arc */}
+                          <path
+                            d={glossPath}
+                            fill={isRight ? 'url(#petalSpecularGlossRight)' : 'url(#petalSpecularGloss)'}
+                          />
+                        </g>
+                      </g>
+                    )
+                  })}
                 </svg>
 
-                {/* 1. Petal Top-Left: Educational Institutions */}
-                <div className="collab-leaf-card card-top-left" tabIndex={0}>
-                  <svg className="collab-petal-shape" viewBox="0 0 210 136" fill="none">
-                    <path
-                      d="M 10 10 C 82 2, 168 28, 196 96 C 198 116, 176 128, 146 126 C 78 120, 22 72, 10 10 Z"
-                      fill="url(#petalFillLeft)"
-                      stroke="url(#petalBorderLeftTop)"
-                      strokeWidth="3.2"
-                      filter="url(#petalGlowLeft)"
-                    />
-                  </svg>
-                  <div className="collab-petal-content content-top-left">
-                    <GraduationCap size={22} strokeWidth={2.2} className="collab-leaf-icon" />
-                    <span className="collab-leaf-label">Educational<br />Institutions</span>
-                  </div>
+                {/* Upright Interactive Category Labels & Icons Centered Inside Each Petal */}
+                {COLLAB_CATEGORIES.map((cat) => {
+                  const Icon = cat.icon
+                  const isActive = hoveredId === cat.id
+                  const isDimmed = hoveredId !== null && !isActive
+                  return (
+                    <Link
+                      key={cat.id}
+                      href="/contact?topic=collaboration"
+                      onMouseEnter={() => setHoveredId(cat.id)}
+                      onMouseLeave={() => setHoveredId((prev) => (prev === cat.id ? null : prev))}
+                      onFocus={() => setHoveredId(cat.id)}
+                      onBlur={() => setHoveredId((prev) => (prev === cat.id ? null : prev))}
+                      style={{ left: cat.posX, top: cat.posY }}
+                      className={`collab-petal-overlay ${isActive ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''}`}
+                    >
+                      <span className="collab-petal-badge">
+                        <Icon size={19} strokeWidth={2} />
+                      </span>
+                      <span className="collab-petal-label">{cat.title}</span>
+                    </Link>
+                  )
+                })}
+
+                {/* Exact Original Central THENAM Blue-and-Green Leaf (Untouched) */}
+                <div className="collab-central-leaf-wrap collab-rosette-hub">
+                  <div className="collab-central-leaf-aura" aria-hidden="true" />
+                  <img
+                    src="/images/collab-central-leaf.png"
+                    alt="THENAM Central Technology and Growth Leaf"
+                    className="collab-central-leaf-img"
+                  />
+                </div>
+              </div>
+
+              {/* Compact Mobile Fallback (<= 580px) */}
+              <div className="collab-rosette-mobile">
+                <div className="collab-central-leaf-wrap">
+                  <div className="collab-central-leaf-aura" aria-hidden="true" />
+                  <img
+                    src="/images/collab-central-leaf.png"
+                    alt="THENAM Central Technology and Growth Leaf"
+                    className="collab-central-leaf-img"
+                  />
                 </div>
 
-                {/* 2. Petal Mid-Left: Business Partners */}
-                <div className="collab-leaf-card card-mid-left" tabIndex={0}>
-                  <svg className="collab-petal-shape" viewBox="0 0 212 126" fill="none">
-                    <path
-                      d="M 8 58 C 46 10, 128 4, 194 36 C 204 48, 204 88, 192 100 C 126 118, 46 108, 8 58 Z"
-                      fill="url(#petalFillLeft)"
-                      stroke="url(#petalBorderLeftMid)"
-                      strokeWidth="3.2"
-                      filter="url(#petalGlowLeft)"
-                    />
-                  </svg>
-                  <div className="collab-petal-content content-mid-left">
-                    <Handshake size={22} strokeWidth={2.2} className="collab-leaf-icon" />
-                    <span className="collab-leaf-label">Business<br />Partners</span>
-                  </div>
-                </div>
-
-                {/* 3. Petal Bottom-Left: Startup Ecosystem */}
-                <div className="collab-leaf-card card-bottom-left" tabIndex={0}>
-                  <svg className="collab-petal-shape" viewBox="0 0 210 136" fill="none">
-                    <path
-                      d="M 10 126 C 22 64, 78 16, 146 10 C 176 8, 198 20, 196 40 C 168 108, 82 134, 10 126 Z"
-                      fill="url(#petalFillLeft)"
-                      stroke="url(#petalBorderLeftBottom)"
-                      strokeWidth="3.2"
-                      filter="url(#petalGlowLeft)"
-                    />
-                  </svg>
-                  <div className="collab-petal-content content-bottom-left">
-                    <Rocket size={22} strokeWidth={2.2} className="collab-leaf-icon" />
-                    <span className="collab-leaf-label">Startup<br />Ecosystem</span>
-                  </div>
-                </div>
-
-                {/* Central Luminous THENAM Leaf Emblem - Foreground Hub */}
-                <div className="collab-center-core" aria-hidden="true">
-                  <div className="collab-core-glow-halo" />
-                  <div className="collab-leaf-emblem-wrap">
-                    <img
-                      src="/thenam-leaf-clean.png"
-                      alt="THENAM Core Synergy"
-                      className="collab-core-leaf-img"
-                    />
-                  </div>
-                </div>
-
-                {/* 4. Petal Top-Right: Technology Partners */}
-                <div className="collab-leaf-card card-top-right" tabIndex={0}>
-                  <svg className="collab-petal-shape" viewBox="0 0 210 136" fill="none">
-                    <path
-                      d="M 200 10 C 128 2, 42 28, 14 96 C 12 116, 34 128, 64 126 C 132 120, 188 72, 200 10 Z"
-                      fill="url(#petalFillRight)"
-                      stroke="url(#petalBorderRightTop)"
-                      strokeWidth="3.2"
-                      filter="url(#petalGlowRight)"
-                    />
-                  </svg>
-                  <div className="collab-petal-content content-top-right">
-                    <Code2 size={22} strokeWidth={2.2} className="collab-leaf-icon" />
-                    <span className="collab-leaf-label">Technology<br />Partners</span>
-                  </div>
-                </div>
-
-                {/* 5. Petal Mid-Right: Media Partners */}
-                <div className="collab-leaf-card card-mid-right" tabIndex={0}>
-                  <svg className="collab-petal-shape" viewBox="0 0 212 126" fill="none">
-                    <path
-                      d="M 204 58 C 166 10, 84 4, 18 36 C 8 48, 8 88, 20 100 C 86 118, 166 108, 204 58 Z"
-                      fill="url(#petalFillRight)"
-                      stroke="url(#petalBorderRightMid)"
-                      strokeWidth="3.2"
-                      filter="url(#petalGlowRight)"
-                    />
-                  </svg>
-                  <div className="collab-petal-content content-mid-right">
-                    <Film size={22} strokeWidth={2.2} className="collab-leaf-icon" />
-                    <span className="collab-leaf-label">Media<br />Partners</span>
-                  </div>
-                </div>
-
-                {/* 6. Petal Bottom-Right: Event Organizers */}
-                <div className="collab-leaf-card card-bottom-right" tabIndex={0}>
-                  <svg className="collab-petal-shape" viewBox="0 0 210 136" fill="none">
-                    <path
-                      d="M 200 126 C 188 64, 132 16, 64 10 C 34 8, 12 20, 14 40 C 42 108, 128 134, 200 126 Z"
-                      fill="url(#petalFillRight)"
-                      stroke="url(#petalBorderRightBottom)"
-                      strokeWidth="3.2"
-                      filter="url(#petalGlowRight)"
-                    />
-                  </svg>
-                  <div className="collab-petal-content content-bottom-right">
-                    <Calendar size={22} strokeWidth={2.2} className="collab-leaf-icon" />
-                    <span className="collab-leaf-label">Event<br />Organizers</span>
-                  </div>
+                <div className="collab-rosette-mobile-grid">
+                  {COLLAB_CATEGORIES.map((cat) => {
+                    const Icon = cat.icon
+                    return (
+                      <Link
+                        key={cat.id}
+                        href="/contact?topic=collaboration"
+                        className={`collab-mobile-petal ${cat.mobileClass}`}
+                      >
+                        <span className="collab-petal-badge">
+                          <Icon size={19} strokeWidth={2} />
+                        </span>
+                        <span className="collab-petal-label">{cat.title}</span>
+                      </Link>
+                    )
+                  })}
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Let's Build What's Next */}
-            <div className="collab-side-card right-card">
-              <h3 className="collab-side-title">
-                Let&apos;s Build<br />
-                What&apos;s <span className="collab-side-gradient-green">Next</span>
+            {/* Right Side Copy */}
+            <div className="collab-side-copy collab-side-right">
+              <h3 className="collab-side-heading">
+                Let&apos;s Build
+                <br />
+                What&apos;s <span className="collab-word-next">Next</span>
               </h3>
-              <div className="collab-side-divider right-divider" aria-hidden="true" />
+              <span className="collab-side-rule collab-rule-right" aria-hidden="true" />
               <p className="collab-side-desc">
                 Be a part of our journey towards a more connected and innovative tomorrow.
               </p>
             </div>
           </div>
 
-          {/* Bottom Centered CTA Button - Links to existing Get a Free Quote (/contact) */}
-          <div className="collab-cta-wrap">
-            <Link
-              href="/contact"
-              className="collab-partner-cta-btn"
-              title="Become Our Partner"
-            >
+          {/* Bottom CTA */}
+          <div className="collab-poster-cta-wrap">
+            <span className="collab-cta-wing collab-cta-wing-left" aria-hidden="true" />
+            <Link href="/contact?topic=collaboration" className="collab-become-partner-btn">
               <span>Become Our Partner</span>
-              <ArrowRight size={19} className="collab-cta-arrow" />
+              <ArrowRight size={17} strokeWidth={2.3} />
             </Link>
+            <span className="collab-cta-wing collab-cta-wing-right" aria-hidden="true" />
           </div>
         </div>
-
-        {/* Component-scoped Responsive Styles */}
-        <style dangerouslySetInnerHTML={{ __html: `
-          .collab-models-section {
-            background-color: #ffffff;
-            color: #0a1930;
-            padding: 80px 0 76px;
-            position: relative;
-            width: 100%;
-            overflow: visible;
-            overflow-x: clip;
-            scroll-margin-top: 90px;
-          }
-
-          .collab-container {
-            width: 100%;
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 clamp(20px, 3.2vw, 40px);
-            box-sizing: border-box;
-            position: relative;
-            z-index: 5;
-            overflow: visible;
-          }
-
-          /* Organic corner waves & dot matrices matching reference */
-          .collab-corner-decor-tl {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: clamp(200px, 24vw, 340px);
-            height: clamp(145px, 18vw, 250px);
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-          }
-
-          .collab-corner-decor-br {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: clamp(220px, 26vw, 380px);
-            height: clamp(150px, 18vw, 255px);
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-          }
-
-          .collab-corner-decor-tr {
-            position: absolute;
-            top: 22px;
-            right: 18px;
-            width: clamp(120px, 12vw, 180px);
-            height: clamp(80px, 8vw, 120px);
-            pointer-events: none;
-            z-index: 1;
-          }
-
-          .collab-corner-decor-bl {
-            position: absolute;
-            bottom: 24px;
-            left: 18px;
-            width: clamp(140px, 14vw, 210px);
-            height: clamp(80px, 8vw, 120px);
-            pointer-events: none;
-            z-index: 1;
-          }
-
-          .collab-decor-svg {
-            width: 100%;
-            height: 100%;
-          }
-
-          /* Top Pill Badge with Gradient Border & Flanking Lines */
-          .collab-badge-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 18px;
-          }
-
-          .collab-badge-line {
-            height: 2px;
-            width: clamp(48px, 8vw, 110px);
-            border-radius: 99px;
-          }
-
-          .collab-badge-line.left {
-            background: linear-gradient(90deg, transparent, rgba(0, 180, 216, 0.7));
-          }
-
-          .collab-badge-line.right {
-            background: linear-gradient(90deg, rgba(132, 204, 22, 0.7), transparent);
-          }
-
-          .collab-pill-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 8px 24px;
-            border-radius: 999px;
-            border: 1.8px solid transparent;
-            background:
-              linear-gradient(#ffffff, #ffffff) padding-box,
-              linear-gradient(90deg, #0284c7 0%, #00c9f2 45%, #84cc16 100%) border-box;
-            box-shadow: 0 4px 16px rgba(0, 201, 242, 0.14);
-            font-size: 14.5px;
-            font-weight: 800;
-            color: #0a1930;
-            letter-spacing: -0.01em;
-          }
-
-          .collab-badge-icon {
-            color: #0f2d5e;
-          }
-
-          /* Main Title & Subtitle */
-          .collab-header-text {
-            text-align: center;
-            max-width: 860px;
-            margin: 0 auto clamp(20px, 2.5vw, 32px);
-          }
-
-          .collab-main-title {
-            font-size: clamp(26px, 3.4vw, 44px);
-            font-weight: 900;
-            color: #07162e;
-            line-height: 1.16;
-            letter-spacing: -0.03em;
-            margin: 0 0 12px;
-          }
-
-          .collab-accent-blue {
-            background: linear-gradient(90deg, #0284c7 0%, #00b4d8 60%, #38bdf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-          }
-
-          .collab-accent-green {
-            background: linear-gradient(90deg, #16a34a 0%, #65a30d 55%, #84cc16 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-          }
-
-          .collab-subtitle {
-            font-size: clamp(14.5px, 1.3vw, 16px);
-            color: #334155;
-            font-weight: 500;
-            line-height: 1.55;
-            margin: 0 auto;
-            max-width: 700px;
-          }
-
-          /* 3-Column Synergy Grid — Fluidly fits 1440px down to 1024px without fixed-width overflow */
-          .collab-synergy-grid {
-            display: grid;
-            grid-template-columns: minmax(175px, 225px) minmax(0, 560px) minmax(175px, 225px);
-            align-items: center;
-            justify-content: space-between;
-            gap: clamp(14px, 2.4vw, 36px);
-            width: 100%;
-            margin: 0 auto 14px;
-            overflow: visible;
-          }
-
-          /* Side text blocks */
-          .collab-side-card {
-            padding: 8px 0;
-            min-width: 0;
-            overflow: visible;
-          }
-
-          .collab-side-card.left-card,
-          .collab-side-card.right-card {
-            text-align: left;
-          }
-
-          .collab-side-title {
-            font-size: clamp(26px, 2.5vw, 35px);
-            font-weight: 900;
-            color: #07162e;
-            line-height: 1.14;
-            letter-spacing: -0.025em;
-            margin: 0 0 12px;
-          }
-
-          .collab-side-gradient-blue {
-            background: linear-gradient(135deg, #0284c7 0%, #00b4d8 40%, #84cc16 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-          }
-
-          .collab-side-gradient-green {
-            background: linear-gradient(135deg, #16a34a 0%, #65a30d 60%, #84cc16 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-          }
-
-          .collab-side-divider {
-            width: 52px;
-            height: 3.5px;
-            border-radius: 99px;
-            margin-bottom: 14px;
-          }
-
-          .collab-side-divider.left-divider {
-            background: linear-gradient(90deg, #0284c7 0%, #00c9f2 45%, #84cc16 100%);
-          }
-
-          .collab-side-divider.right-divider {
-            background: linear-gradient(90deg, #00c9f2 0%, #16a34a 55%, #84cc16 100%);
-          }
-
-          .collab-side-desc {
-            font-size: clamp(13.5px, 1.15vw, 14.5px);
-            color: #334155;
-            font-weight: 500;
-            line-height: 1.6;
-            margin: 0;
-            max-width: 225px;
-          }
-
-          /* Wrapper centers fluid canvas cleanly within the middle column */
-          .collab-synergy-canvas-wrap {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            min-width: 0;
-            overflow: visible;
-          }
-
-          /* Proportional Aspect-Ratio Synergy Flower Container (No Fixed Width Overflow) */
-          .collab-synergy-canvas {
-            position: relative;
-            width: 100%;
-            max-width: 560px;
-            aspect-ratio: 600 / 460;
-            margin: 0 auto;
-            overflow: visible;
-          }
-
-          .collab-floor-svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-            overflow: visible;
-          }
-
-          /* Central Luminous THENAM Emblem - percentage positioned over petal junctions */
-          .collab-center-core {
-            position: absolute;
-            top: 46.5%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 33.33%;
-            height: 43.48%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-          }
-
-          .collab-core-glow-halo {
-            position: absolute;
-            width: 130%;
-            height: 130%;
-            border-radius: 50%;
-            background: radial-gradient(
-              circle,
-              rgba(0, 201, 242, 0.48) 0%,
-              rgba(132, 204, 22, 0.36) 48%,
-              transparent 74%
-            );
-            filter: blur(22px);
-            z-index: 1;
-            pointer-events: none;
-            animation: coreHaloPulse 4s ease-in-out infinite alternate;
-          }
-
-          @keyframes coreHaloPulse {
-            0% { transform: scale(0.95); opacity: 0.78; }
-            100% { transform: scale(1.07); opacity: 1; }
-          }
-
-          .collab-leaf-emblem-wrap {
-            position: relative;
-            z-index: 2;
-            width: 96%;
-            height: 96%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            filter: drop-shadow(0 16px 32px rgba(0, 201, 242, 0.44))
-                    drop-shadow(0 8px 20px rgba(132, 204, 22, 0.38));
-            animation: coreLeafFloat 5s ease-in-out infinite;
-          }
-
-          @keyframes coreLeafFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-          }
-
-          .collab-core-leaf-img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-          }
-
-          /* Six Leaf Petal Card Containers - proportional percentage coordinates */
-          .collab-leaf-card {
-            position: absolute;
-            z-index: 6;
-            cursor: default;
-            user-select: none;
-            transition: transform 0.28s ease, filter 0.28s ease;
-            overflow: visible;
-          }
-
-          .collab-leaf-card:hover {
-            transform: scale(1.045) translateY(-2px);
-            z-index: 12;
-          }
-
-          .collab-petal-shape {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            overflow: visible;
-          }
-
-          .collab-petal-content {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            box-sizing: border-box;
-          }
-
-          .collab-leaf-icon {
-            color: #0c2d5c;
-            width: clamp(16px, 1.8vw, 22px);
-            height: clamp(16px, 1.8vw, 22px);
-            margin-bottom: 3px;
-            flex-shrink: 0;
-          }
-
-          .collab-leaf-label {
-            font-size: clamp(10.5px, 1.02vw, 13px);
-            font-weight: 800;
-            color: #0a1930;
-            line-height: 1.18;
-            letter-spacing: -0.015em;
-          }
-
-          /* Exact Proportional Flower Rosette Positioning */
-          .card-top-left {
-            top: 2.17%;
-            left: 13.67%;
-            width: 35%;
-            height: 29.57%;
-          }
-          .content-top-left {
-            padding: 6% 16% 5% 9%;
-          }
-
-          .card-mid-left {
-            top: 31.74%;
-            left: 4%;
-            width: 35.33%;
-            height: 27.39%;
-          }
-          .content-mid-left {
-            padding: 4% 17% 5% 9%;
-          }
-
-          .card-bottom-left {
-            top: 59.57%;
-            left: 13.67%;
-            width: 35%;
-            height: 29.57%;
-          }
-          .content-bottom-left {
-            padding: 6% 16% 5% 9%;
-          }
-
-          .card-top-right {
-            top: 2.17%;
-            right: 13.67%;
-            width: 35%;
-            height: 29.57%;
-          }
-          .content-top-right {
-            padding: 6% 9% 5% 16%;
-          }
-
-          .card-mid-right {
-            top: 31.74%;
-            right: 4%;
-            width: 35.33%;
-            height: 27.39%;
-          }
-          .content-mid-right {
-            padding: 4% 9% 5% 17%;
-          }
-
-          .card-bottom-right {
-            top: 59.57%;
-            right: 13.67%;
-            width: 35%;
-            height: 29.57%;
-          }
-          .content-bottom-right {
-            padding: 6% 9% 5% 16%;
-          }
-
-          /* Bottom CTA Button - Centered below flower & ripple rings */
-          .collab-cta-wrap {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            margin-top: 6px;
-            margin-bottom: 10px;
-            position: relative;
-            z-index: 15;
-          }
-
-          .collab-partner-cta-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 15px 44px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #0099f7 0%, #00c9f2 28%, #22c55e 72%, #a3e635 100%);
-            box-shadow: 0 12px 30px rgba(0, 180, 216, 0.38), 0 4px 14px rgba(132, 204, 22, 0.28);
-            color: #ffffff;
-            font-size: 16px;
-            font-weight: 800;
-            text-decoration: none;
-            letter-spacing: -0.01em;
-            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
-          }
-
-          .collab-partner-cta-btn:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 16px 36px rgba(0, 180, 216, 0.48), 0 6px 18px rgba(132, 204, 22, 0.36);
-            filter: brightness(1.04);
-          }
-
-          .collab-partner-cta-btn:active {
-            transform: translateY(0) scale(0.99);
-          }
-
-          .collab-cta-arrow {
-            transition: transform 0.2s ease;
-          }
-
-          .collab-partner-cta-btn:hover .collab-cta-arrow {
-            transform: translateX(4px);
-          }
-
-          /* Tablet Landscape (1024px range): preserve 3-column balance cleanly */
-          @media (max-width: 1080px) {
-            .collab-synergy-grid {
-              grid-template-columns: minmax(165px, 195px) minmax(0, 480px) minmax(165px, 195px);
-              gap: 16px;
-            }
-          }
-
-          /* Tablet Portrait (below 900px): clean stacked flow */
-          @media (max-width: 900px) {
-            .collab-models-section {
-              padding: 70px 0 68px;
-            }
-
-            .collab-synergy-grid {
-              grid-template-columns: 1fr;
-              gap: 26px;
-              margin-bottom: 20px;
-            }
-
-            .collab-side-card {
-              max-width: 480px;
-              margin: 0 auto;
-              text-align: center !important;
-            }
-
-            .collab-side-divider {
-              margin: 0 auto 14px !important;
-            }
-
-            .collab-side-desc {
-              max-width: 100%;
-            }
-
-            .collab-synergy-canvas {
-              max-width: 510px;
-            }
-
-            .collab-leaf-label {
-              font-size: clamp(11px, 1.55vw, 13px);
-            }
-
-            .collab-cta-wrap {
-              margin-top: 10px;
-            }
-          }
-
-          /* Mobile (<= 640px): vertical stack + 2-column partner cards, zero crop or overflow */
-          @media (max-width: 640px) {
-            .collab-models-section {
-              padding: 52px 0 56px;
-            }
-
-            .collab-container {
-              padding: 0 18px;
-            }
-
-            .collab-corner-decor-tl {
-              width: 160px;
-              height: 115px;
-              opacity: 0.65;
-            }
-
-            .collab-corner-decor-br {
-              width: 180px;
-              height: 125px;
-              opacity: 0.65;
-            }
-
-            .collab-corner-decor-tr,
-            .collab-corner-decor-bl {
-              display: none;
-            }
-
-            .collab-badge-row {
-              gap: 10px;
-            }
-
-            .collab-badge-line {
-              width: 28px;
-            }
-
-            .collab-pill-badge {
-              padding: 7px 16px;
-              font-size: 13px;
-            }
-
-            .collab-synergy-canvas {
-              width: 100%;
-              max-width: 356px;
-              aspect-ratio: auto;
-              display: grid;
-              grid-template-columns: repeat(2, minmax(0, 1fr));
-              gap: 10px;
-              align-items: stretch;
-            }
-
-            .collab-floor-svg {
-              display: none;
-            }
-
-            .collab-center-core {
-              grid-column: 1 / -1;
-              order: -1;
-              position: relative;
-              top: auto;
-              left: auto;
-              transform: none;
-              width: 136px;
-              height: 136px;
-              margin: 4px auto 10px;
-            }
-
-            .collab-core-glow-halo {
-              width: 170px;
-              height: 170px;
-            }
-
-            .collab-leaf-emblem-wrap {
-              width: 126px;
-              height: 126px;
-            }
-
-            .collab-leaf-card {
-              position: static !important;
-              width: 100% !important;
-              height: 102px !important;
-              background: #ffffff;
-              border: 2px solid transparent;
-              border-radius: 18px;
-              box-shadow: 0 6px 18px rgba(0, 201, 242, 0.14);
-            }
-
-            .card-top-left,
-            .card-mid-left,
-            .card-bottom-left {
-              background-image:
-                linear-gradient(#ffffff, #ffffff),
-                linear-gradient(135deg, #00c9f2 0%, #0284c7 60%, #10b981 100%);
-              background-origin: border-box;
-              background-clip: padding-box, border-box;
-            }
-
-            .card-top-right,
-            .card-mid-right,
-            .card-bottom-right {
-              background-image:
-                linear-gradient(#ffffff, #ffffff),
-                linear-gradient(135deg, #10b981 0%, #22c55e 50%, #84cc16 100%);
-              background-origin: border-box;
-              background-clip: padding-box, border-box;
-              box-shadow: 0 6px 18px rgba(132, 204, 22, 0.14);
-            }
-
-            .collab-petal-shape {
-              display: none;
-            }
-
-            .collab-petal-content {
-              padding: 10px 6px !important;
-            }
-
-            .collab-leaf-icon {
-              width: 21px;
-              height: 21px;
-            }
-
-            .collab-leaf-label {
-              font-size: 12.5px;
-            }
-
-            .collab-side-title {
-              font-size: 26px;
-            }
-
-            .collab-main-title {
-              font-size: clamp(21px, 5.8vw, 26px);
-              overflow-wrap: break-word;
-            }
-
-            .collab-subtitle {
-              font-size: 14px;
-            }
-
-            .collab-cta-wrap {
-              margin-top: 14px;
-            }
-
-            .collab-partner-cta-btn {
-              width: 100%;
-              max-width: 300px;
-              justify-content: center;
-              padding: 14px 24px;
-              font-size: 15px;
-            }
-          }
-        ` }} />
       </section>
 
       {/* ========================================================
