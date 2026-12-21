@@ -58,7 +58,7 @@ export default function CareersPage() {
       location: 'Chennai / Remote',
       type: 'Internship (3-6 Months)',
       experience: 'Fresher / College Students',
-      desc: 'Get hands-on mentorship building modern web portals starting with our ₹1,999* web services and advancing to complex client dashboards.',
+      desc: 'Gain hands-on experience building modern web applications with expert guidance, practical projects, and real-world development workflows.',
       skills: ['HTML5/CSS3', 'JavaScript/TypeScript', 'React Basics', 'Git / GitHub', 'Curiosity to learn'],
     },
   ]
@@ -173,7 +173,6 @@ export default function CareersPage() {
                       <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0f172a', margin: '0 0 6px' }}>{job.title}</h3>
                       <div style={{ display: 'flex', gap: '16px', fontSize: '12px', color: '#64748b' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><MapPin size={13} /> {job.location}</span>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><Clock size={13} /> {job.experience}</span>
                       </div>
                     </div>
 

@@ -138,7 +138,7 @@ export default function CollaborationSection() {
       domain: 'Luxury & Fashion Retail',
       logo: '/marquee-logos/swekas-luxe.png',
       collaborationNote:
-        'Co-created a bespoke luxury e-commerce web platform with responsive visual merchandising, high-speed product filters, and friction-free checkout.',
+        'Premium luxury fashion e-commerce with seamless shopping.',
       metrics: '3.4x Conversion Increase · Sub-second page loads',
     },
     {
@@ -147,7 +147,7 @@ export default function CollaborationSection() {
       domain: 'Apparel & Lifestyle Brand',
       logo: '/marquee-logos/pink-fish.png',
       collaborationNote:
-        'Engineered an ultra-fast mobile-first lifestyle retail experience with real-time stock availability, dynamic cart drawer, and interactive lookbooks.',
+        'Mobile-first fashion shopping with real-time updates.',
       metrics: '70% Mobile Traffic Optimization · 99.9% Uptime',
     },
     {
@@ -156,7 +156,7 @@ export default function CollaborationSection() {
       domain: 'Hospitality & Event Venues',
       logo: '/marquee-logos/magizh-mahal.png',
       collaborationNote:
-        'Collaborated on a real-time event booking and hall availability management portal with interactive visual walkthroughs and client lead routing.',
+        'Smart event booking with real-time venue availability.',
       metrics: '100% Automated Inquiries · Real-time Calendar Sync',
     },
     {
@@ -165,7 +165,7 @@ export default function CollaborationSection() {
       domain: 'Digital Publishing & Media',
       logo: '/marquee-logos/chennai-tales.png',
       collaborationNote:
-        'Architected a multi-format digital storytelling editorial portal, cultural archives, and high-speed bilingual content engine.',
+        'Digital storytelling with bilingual cultural content.',
       metrics: '50K+ Monthly Readers · 100/100 Core Web Vitals',
     },
   ]
@@ -691,21 +691,6 @@ export default function CollaborationSection() {
                   </div>
 
                   <div>
-                    <div
-                      style={{
-                        fontSize: '11px',
-                        fontWeight: '700',
-                        color: '#9ee535',
-                        marginBottom: '14px',
-                        background: 'rgba(158, 229, 53, 0.08)',
-                        padding: '5px 8px',
-                        borderRadius: '6px',
-                        border: '1px solid rgba(158, 229, 53, 0.18)',
-                      }}
-                    >
-                      {collab.metrics}
-                    </div>
-
                     <Link
                       href={`/projects/${collab.slug}`}
                       style={{
