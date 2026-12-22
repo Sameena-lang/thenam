@@ -23,41 +23,31 @@ const DEFAULT_SERVICE_CATEGORIES = [
     id: 'web-development',
     icon: Monitor,
     colorClass: 'cyan',
-    title: 'Web Development',
-    subtitle: '',
+    title: 'Web & App Development',
+    subtitle: 'Modern websites that drive growth.',
     imageUrl: '/services/media_1793177571454_be4ff352.jpg',
     imageAlt: 'Web Development - Thenam Software Solutions',
-    description: (
-      <>
-        Build <strong>modern, responsive and SEO-friendly websites</strong> using Next.js, React and the latest web technologies to deliver <strong>fast performance and seamless user experiences</strong>.
-      </>
-    ),
+    description: 'Fast, responsive and SEO-friendly websites.',
     features: [
-      'Business & Corporate Websites',
-      'Landing Pages & Web Apps',
-      'E-Commerce Development',
-      'SEO & Performance Optimization',
+      'Business Websites',
+      'E-Commerce',
+      'Web Applications',
     ],
   },
   {
     id: 'ai-machine-learning',
     icon: Cpu,
     colorClass: 'green',
-    title: 'AI & Machine Learning',
+    title: 'Custom AI Agents',
     badge: 'High Impact',
-    subtitle: '',
+    subtitle: 'Smarter solutions powered by AI.',
     imageUrl: '/services/ai-machine-learning.jpg',
     imageAlt: 'AI & Machine Learning - Thenam Software Solutions',
-    description: (
-      <>
-        Develop <strong>intelligent AI solutions, machine learning models and chatbots</strong> to automate complex tasks and enable <strong>smarter business decisions and improved efficiency</strong>.
-      </>
-    ),
+    description: 'Intelligent AI tools for smarter decisions.',
     features: [
-      'AI Chatbots & Virtual Assistants',
-      'Machine Learning Solutions',
-      'Document Processing & OCR',
+      'AI Chatbots',
       'Predictive Analytics',
+      'Document AI',
     ],
   },
   {
@@ -66,19 +56,14 @@ const DEFAULT_SERVICE_CATEGORIES = [
     colorClass: 'blue',
     title: 'Custom Software Development',
     badge: 'Enterprise Grade',
-    subtitle: '',
+    subtitle: 'Software built for your business.',
     imageUrl: '/services/custom-software.jpg',
     imageAlt: 'Custom Software Development - Thenam Software Solutions',
-    description: (
-      <>
-        Create <strong>secure and scalable custom software applications</strong> tailored to your business needs, delivering <strong>efficient workflows and seamless system integration</strong>.
-      </>
-    ),
+    description: 'Secure software that simplifies operations.',
     features: [
-      'Custom Business Applications',
-      'CRM & ERP Development',
-      'Inventory Management Systems',
-      'API Integration',
+      'Business Systems',
+      'CRM Solutions',
+      'Custom APIs',
     ],
   },
   {
@@ -87,19 +72,14 @@ const DEFAULT_SERVICE_CATEGORIES = [
     colorClass: 'lime',
     title: 'Business Automation',
     badge: 'Save 20+ hrs/wk',
-    subtitle: '',
+    subtitle: 'Work smarter with automation.',
     imageUrl: '/services/media_1793177731362_e9e3a465.jpg',
     imageAlt: 'Business Automation - Thenam Software Solutions',
-    description: (
-      <>
-        Streamline daily business operations with <strong>intelligent workflow automation and smart integrations</strong>, reducing manual effort and improving <strong>operational efficiency and productivity</strong>.
-      </>
-    ),
+    description: 'Automate tasks and streamline workflows.',
     features: [
       'WhatsApp Automation',
-      'Workflow Automation',
-      'Automated Invoicing & Payments',
-      'Third-Party Integrations',
+      'Payment Automation',
+      'Smart Reports',
     ],
   },
   {
@@ -108,19 +88,14 @@ const DEFAULT_SERVICE_CATEGORIES = [
     colorClass: 'cyan',
     title: 'Mobile App Development',
     badge: 'iOS & Android',
-    subtitle: '',
+    subtitle: 'Apps that connect and engage.',
     imageUrl: '/services/media_1793177742676_42188474.jpg',
     imageAlt: 'Mobile App Development - Thenam Software Solutions',
-    description: (
-      <>
-        Create <strong>high-performance Android and iOS applications</strong> with intuitive designs and seamless functionality to deliver <strong>engaging and user-friendly mobile experiences</strong>.
-      </>
-    ),
+    description: 'Seamless mobile experiences for iOS and Android.',
     features: [
-      'Android & iOS Apps',
-      'Cross-Platform Development',
-      'Mobile UI/UX Design',
-      'App Integration & Deployment',
+      'iOS & Android Apps',
+      'Push Notifications',
+      'Secure Authentication',
     ],
   },
   {
@@ -129,19 +104,14 @@ const DEFAULT_SERVICE_CATEGORIES = [
     colorClass: 'green',
     title: 'Cloud & DevOps Solutions',
     badge: '99.99% Uptime',
-    subtitle: '',
+    subtitle: 'Cloud solutions built to scale.',
     imageUrl: '/services/cloud-devops.png',
     imageAlt: 'Cloud & DevOps Solutions - Thenam Software Solutions',
-    description: (
-      <>
-        Build and manage <strong>secure, scalable cloud infrastructure</strong> with automated deployment and monitoring to ensure <strong>reliable performance and efficient operations</strong>.
-      </>
-    ),
+    description: 'Reliable and secure cloud infrastructure.',
     features: [
-      'AWS & Google Cloud',
+      'AWS & GCP',
       'CI/CD Automation',
-      'Docker & Kubernetes',
-      'Cloud Security & Optimization',
+      'Cloud Security',
     ],
   },
 ]
@@ -288,7 +258,7 @@ export default function ServicesPage() {
                         <div className={`service-icon-wrap ${service.colorClass}`} style={{ margin: 0 }}>
                           <Icon size={24} />
                         </div>
-                        {service.badge && (
+                        {service.badge && !service.badge.includes('₹') && !service.badge.includes('Rs.') && !/starting|from\s*[₹$]/i.test(service.badge) && (
                           <span style={{
                             fontSize: '11px',
                             fontWeight: '800',
