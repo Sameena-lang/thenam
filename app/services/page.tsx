@@ -27,8 +27,11 @@ const DEFAULT_SERVICE_CATEGORIES = [
     subtitle: '',
     imageUrl: '/services/media_1793177571454_be4ff352.jpg',
     imageAlt: 'Web Development - Thenam Software Solutions',
-    description:
-      'Build fast, responsive and SEO-friendly websites using Next.js, React and modern web technologies.',
+    description: (
+      <>
+        Build <strong>modern, responsive and SEO-friendly websites</strong> using Next.js, React and the latest web technologies to deliver <strong>fast performance and seamless user experiences</strong>.
+      </>
+    ),
     features: [
       'Business & Corporate Websites',
       'Landing Pages & Web Apps',
@@ -45,8 +48,11 @@ const DEFAULT_SERVICE_CATEGORIES = [
     subtitle: '',
     imageUrl: '/services/ai-machine-learning.jpg',
     imageAlt: 'AI & Machine Learning - Thenam Software Solutions',
-    description:
-      'Develop intelligent AI solutions, machine learning models and chatbots to automate business operations.',
+    description: (
+      <>
+        Develop <strong>intelligent AI solutions, machine learning models and chatbots</strong> to automate complex tasks and enable <strong>smarter business decisions and improved efficiency</strong>.
+      </>
+    ),
     features: [
       'AI Chatbots & Virtual Assistants',
       'Machine Learning Solutions',
@@ -63,8 +69,11 @@ const DEFAULT_SERVICE_CATEGORIES = [
     subtitle: '',
     imageUrl: '/services/custom-software.jpg',
     imageAlt: 'Custom Software Development - Thenam Software Solutions',
-    description:
-      'Build secure, scalable custom software tailored to your business requirements.',
+    description: (
+      <>
+        Create <strong>secure and scalable custom software applications</strong> tailored to your business needs, delivering <strong>efficient workflows and seamless system integration</strong>.
+      </>
+    ),
     features: [
       'Custom Business Applications',
       'CRM & ERP Development',
@@ -81,8 +90,11 @@ const DEFAULT_SERVICE_CATEGORIES = [
     subtitle: '',
     imageUrl: '/services/media_1793177731362_e9e3a465.jpg',
     imageAlt: 'Business Automation - Thenam Software Solutions',
-    description:
-      'Streamline business operations with intelligent workflow automation and business process solutions.',
+    description: (
+      <>
+        Streamline daily business operations with <strong>intelligent workflow automation and smart integrations</strong>, reducing manual effort and improving <strong>operational efficiency and productivity</strong>.
+      </>
+    ),
     features: [
       'WhatsApp Automation',
       'Workflow Automation',
@@ -99,8 +111,11 @@ const DEFAULT_SERVICE_CATEGORIES = [
     subtitle: '',
     imageUrl: '/services/media_1793177742676_42188474.jpg',
     imageAlt: 'Mobile App Development - Thenam Software Solutions',
-    description:
-      'Create high-performance Android and iOS applications with seamless user experiences.',
+    description: (
+      <>
+        Create <strong>high-performance Android and iOS applications</strong> with intuitive designs and seamless functionality to deliver <strong>engaging and user-friendly mobile experiences</strong>.
+      </>
+    ),
     features: [
       'Android & iOS Apps',
       'Cross-Platform Development',
@@ -117,8 +132,11 @@ const DEFAULT_SERVICE_CATEGORIES = [
     subtitle: '',
     imageUrl: '/services/cloud-devops.png',
     imageAlt: 'Cloud & DevOps Solutions - Thenam Software Solutions',
-    description:
-      'Deliver secure, scalable cloud infrastructure and automated DevOps solutions for reliable deployment.',
+    description: (
+      <>
+        Build and manage <strong>secure, scalable cloud infrastructure</strong> with automated deployment and monitoring to ensure <strong>reliable performance and efficient operations</strong>.
+      </>
+    ),
     features: [
       'AWS & Google Cloud',
       'CI/CD Automation',
@@ -144,7 +162,7 @@ interface ServiceCategoryItem {
   title: string
   badge?: string
   subtitle: string
-  description: string
+  description: React.ReactNode
   features: string[]
   imageUrl?: string | null
   imageAlt?: string | null
@@ -171,7 +189,7 @@ export default function ServicesPage() {
             title: string
             badge?: string
             subtitle: string
-            description: string
+            description: React.ReactNode
             features: string[]
             image_url?: string | null
             image_alt?: string | null

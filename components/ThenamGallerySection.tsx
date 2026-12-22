@@ -32,7 +32,7 @@ const galleryData: GalleryCategory[] = [
     id: 'office-infrastructure',
     title: 'Our Office & Infrastructure',
     icon: Building2,
-    image: '/images/gallery/office-infrastructure.jpg',
+    image: '/images/gallery/office-inauguration.jpg',
     tag: 'Chennai Headquarters & Labs',
     headline: 'Modern High-Performance Engineering Workspaces',
     desc: 'Our headquarters in Chennai is engineered for high-velocity software delivery. Equipped with ergonomic developer workstations, dual 4K monitors, high-speed fiber networks, and isolated testing sandboxes for web, mobile, and cloud environments.',
@@ -427,7 +427,10 @@ export default function ThenamGallerySection() {
                     alt={item.title}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
-                    style={{ objectFit: 'cover' }}
+                    style={{
+                      objectFit: 'cover',
+                      objectPosition: item.id === 'office-infrastructure' ? 'center 22%' : 'center',
+                    }}
                   />
                 </div>
 
@@ -714,7 +717,10 @@ export default function ThenamGallerySection() {
                       alt={current.headline}
                       fill
                       sizes="(max-width: 768px) 100vw, 420px"
-                      style={{ objectFit: 'cover' }}
+                      style={{
+                        objectFit: 'cover',
+                        objectPosition: current.id === 'office-infrastructure' ? 'center 22%' : 'center',
+                      }}
                     />
                   </div>
                 </div>
