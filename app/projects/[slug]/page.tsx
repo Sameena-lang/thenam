@@ -447,7 +447,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {relatedProjects.map((p) => (
                 <Link
                   key={p.slug}
-                  href={`/projects/${p.slug}`}
+                  href={p.slug === 'pink-fish' ? 'https://pink-fish.netlify.app/' : `/projects/${p.slug}`}
                   className="p-project-card"
                   style={{
                     background: '#ffffff',

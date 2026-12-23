@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
+import BookAppointmentButton from '@/components/BookAppointmentButton'
 import { getProductById, getAllProductsFromDb } from '@/lib/db'
 import {
   ArrowLeft,
@@ -72,6 +73,131 @@ function getProductIcon(name: string, id: string) {
     return BarChart2
   }
   return Sparkles
+}
+
+const PRODUCT_IMPACT_MAP: Record<
+  string,
+  {
+    heading: string
+    description: string
+    points: { title: string; detail: string }[]
+  }
+> = {
+  agrismart: {
+    heading: 'Making Farming Smarter, More Productive & Sustainable.',
+    description:
+      'AgriSmart empowers farmers with AI-driven agricultural intelligence, helping them detect crop diseases early, optimize resources, reduce unnecessary pesticide usage, and make smarter farming decisions.',
+    points: [
+      {
+        title: 'Improved Crop Productivity',
+        detail: 'Early crop health monitoring and timely intervention.',
+      },
+      {
+        title: 'Reduced Crop Losses',
+        detail: 'AI-powered crop disease and pest detection.',
+      },
+      {
+        title: 'Efficient Resource Management',
+        detail: 'Soil moisture monitoring and localized weather insights.',
+      },
+      {
+        title: 'Better Farming Decisions',
+        detail: 'Market price tracking and regional-language alerts.',
+      },
+    ],
+  },
+  'pulse-core': {
+    heading: 'Unifying Operations, Finance & Team Execution.',
+    description:
+      'Business Management System replaces fragmented spreadsheets and disconnected tools with a single real-time command center for projects, client billing, and resource allocation.',
+    points: [
+      {
+        title: 'Faster Operational Visibility',
+        detail: 'Real-time dashboards for revenue, projects, and team capacity.',
+      },
+      {
+        title: 'Streamlined Client Billing',
+        detail: 'Automated invoicing, payment tracking, and milestone reminders.',
+      },
+      {
+        title: 'Zero Data Silos',
+        detail: 'Centralized CRM, task tracking, and document workflows in one place.',
+      },
+      {
+        title: 'Scalable Team Governance',
+        detail: 'Role-based access control and audit-ready activity logs.',
+      },
+    ],
+  },
+  'paper-heros': {
+    heading: 'Turning Creative Craftsmanship into a Scalable D2C Brand.',
+    description:
+      'Paper Heroes delivers an engaging, high-converting e-commerce experience tailored for DIY paper crafts, collectibles, and creative kits.',
+    points: [
+      {
+        title: 'Higher Storefront Conversions',
+        detail: 'Interactive product galleries and friction-free checkout.',
+      },
+      {
+        title: 'Seamless Order Fulfillment',
+        detail: 'Automated inventory sync and real-time shipment tracking.',
+      },
+      {
+        title: 'Engaging Brand Storytelling',
+        detail: 'Visual merchandising that highlights craft quality and kits.',
+      },
+      {
+        title: 'Mobile-First Shopping',
+        detail: 'Fast page loads and smooth browsing across all devices.',
+      },
+    ],
+  },
+  zarabot: {
+    heading: '24/7 Multilingual Customer Support & Lead Automation.',
+    description:
+      'ZaraBot brings Tamil-first and English conversational AI to businesses, automating customer inquiries, appointment bookings, and support workflows around the clock.',
+    points: [
+      {
+        title: 'Instant Customer Responses',
+        detail: '24/7 automated replies with zero wait times.',
+      },
+      {
+        title: 'Regional Language Reach',
+        detail: 'Natural Tamil and English understanding for local audiences.',
+      },
+      {
+        title: 'Automated Lead Qualification',
+        detail: 'Captures customer intent and routes qualified leads directly.',
+      },
+      {
+        title: 'Reduced Support Workload',
+        detail: 'Handles repetitive FAQs so teams focus on complex cases.',
+      },
+    ],
+  },
+  commerceflow: {
+    heading: 'High-Conversion Digital Storefronts Built for Growth.',
+    description:
+      'E-Commerce Platform powers modern D2C brands with blazing-fast Next.js storefronts, smart product discovery, and seamless UPI and Razorpay checkout.',
+    points: [
+      {
+        title: 'Faster Page Loads',
+        detail: 'Optimized storefront performance for higher search rankings.',
+      },
+      {
+        title: 'Frictionless Checkout',
+        detail: 'Integrated UPI, cards, and Razorpay payment flows.',
+      },
+      {
+        title: 'Smart Catalog Discovery',
+        detail: 'Instant search, category filters, and variant selection.',
+      },
+      {
+        title: 'Real-Time Store Control',
+        detail: 'Live inventory, order management, and sales analytics.',
+      },
+    ],
+  },
 }
 
 export default async function ProductDetailPage({ params }: PageProps) {
@@ -325,46 +451,52 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
               {/* CTA Buttons */}
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <Link
-                  href="/contact"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    background: '#00c9f2',
-                    color: '#031422',
-                    fontWeight: 700,
-                    fontSize: '14px',
-                    padding: '12px 24px',
-                    borderRadius: '10px',
-                    textDecoration: 'none',
-                    boxShadow: '0 4px 14px rgba(0, 201, 242, 0.35)',
-                    transition: 'transform 0.2s ease',
-                  }}
-                >
-                  <span>Request Live Demo</span>
-                  <ArrowRight size={15} />
-                </Link>
+                {['pulse-core', 'agrismart', 'paper-heros', 'zarabot', 'commerceflow'].includes(product.id) ? (
+                  <BookAppointmentButton productId={product.id} productName={product.name} />
+                ) : (
+                  <>
+                    <Link
+                      href="/contact"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        background: '#00c9f2',
+                        color: '#031422',
+                        fontWeight: 700,
+                        fontSize: '14px',
+                        padding: '12px 24px',
+                        borderRadius: '10px',
+                        textDecoration: 'none',
+                        boxShadow: '0 4px 14px rgba(0, 201, 242, 0.35)',
+                        transition: 'transform 0.2s ease',
+                      }}
+                    >
+                      <span>Request Live Demo</span>
+                      <ArrowRight size={15} />
+                    </Link>
 
-                <Link
-                  href="/contact"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    color: '#ffffff',
-                    fontWeight: 600,
-                    fontSize: '14px',
-                    padding: '12px 22px',
-                    borderRadius: '10px',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  <span>Deploy for Your Team</span>
-                  <ExternalLink size={15} />
-                </Link>
+                    <Link
+                      href="/contact"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        background: 'rgba(255, 255, 255, 0.08)',
+                        color: '#ffffff',
+                        fontWeight: 600,
+                        fontSize: '14px',
+                        padding: '12px 22px',
+                        borderRadius: '10px',
+                        border: '1px solid rgba(255, 255, 255, 0.2)',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span>Deploy for Your Team</span>
+                      <ExternalLink size={15} />
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
 
@@ -486,7 +618,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 gap: '40px',
               }}
             >
-              {/* Product Overview */}
+              {/* Real-World Impact (Left Column) */}
               <div>
                 <span
                   style={{
@@ -499,10 +631,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     marginBottom: '10px',
                   }}
                 >
-                  PRODUCT OVERVIEW
+                  REAL-WORLD IMPACT
                 </span>
-                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#ffffff', margin: '0 0 18px' }}>
-                  Engineered for real impact.
+                <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#ffffff', margin: '0 0 18px', lineHeight: 1.25 }}>
+                  {PRODUCT_IMPACT_MAP[product.id]?.heading || `Delivering Measurable Impact with ${product.name}.`}
                 </h2>
                 <div
                   style={{
@@ -512,11 +644,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     whiteSpace: 'pre-line',
                   }}
                 >
-                  {product.description}
+                  {PRODUCT_IMPACT_MAP[product.id]?.description || product.description}
                 </div>
               </div>
 
-              {/* Core Features */}
+              {/* Product-Specific Impact Outcomes (Right Column) */}
               <div>
                 <span
                   style={{
@@ -529,30 +661,59 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     marginBottom: '10px',
                   }}
                 >
-                  KEY CAPABILITIES &amp; FEATURES
+                  REAL-WORLD IMPACT
                 </span>
                 <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#ffffff', margin: '0 0 18px' }}>
-                  What sets {product.name} apart.
+                  How {product.name} creates value.
                 </h2>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                  {product.featuresList.map((feat, fIdx) => (
-                    <div
-                      key={fIdx}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: '12px',
-                        background: 'rgba(255, 255, 255, 0.03)',
-                        border: '1px solid rgba(255, 255, 255, 0.06)',
-                        padding: '12px 16px',
-                        borderRadius: '10px',
-                      }}
-                    >
-                      <CheckCircle2 size={18} style={{ color: '#10b981', flexShrink: 0, marginTop: '2px' }} />
-                      <span style={{ fontSize: '13.5px', color: '#e2e8f0', lineHeight: 1.5 }}>{feat}</span>
-                    </div>
-                  ))}
+                  {(PRODUCT_IMPACT_MAP[product.id]?.points ||
+                    product.featuresList.slice(0, 4).map((feat) => ({ title: feat, detail: '' }))
+                  ).map((point, pIdx) => {
+                    const ImpactIcons = [Zap, ShieldCheck, Layers, BarChart2]
+                    const ImpactIcon = ImpactIcons[pIdx % ImpactIcons.length]
+                    return (
+                      <div
+                        key={pIdx}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '12px',
+                          background: 'rgba(255, 255, 255, 0.03)',
+                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          padding: '14px 16px',
+                          borderRadius: '12px',
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: '30px',
+                            height: '30px',
+                            borderRadius: '8px',
+                            background: pIdx % 2 === 0 ? 'rgba(0, 201, 242, 0.12)' : 'rgba(130, 230, 46, 0.12)',
+                            border: pIdx % 2 === 0 ? '1px solid rgba(0, 201, 242, 0.25)' : '1px solid rgba(130, 230, 46, 0.25)',
+                            display: 'grid',
+                            placeItems: 'center',
+                            flexShrink: 0,
+                            marginTop: '1px',
+                          }}
+                        >
+                          <ImpactIcon size={15} style={{ color: pIdx % 2 === 0 ? '#00c9f2' : '#82e62e' }} />
+                        </div>
+                        <div>
+                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff', marginBottom: point.detail ? '3px' : 0 }}>
+                            {point.title}
+                          </div>
+                          {point.detail && (
+                            <div style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+                              {point.detail}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
             </div>

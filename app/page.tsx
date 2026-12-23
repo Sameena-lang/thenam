@@ -99,6 +99,15 @@ const CLIENT_MARQUEE_LOGOS: MarqueeLogo[] = [
     className: 'marquee-logo-paperheros',
     href: '/products/paper-heros',
   },
+  {
+    id: 'tt-dry-cleaning',
+    name: 'TT Dry Cleaning',
+    src: '/marquee-logos/tt-dry-cleaning.jpg',
+    width: 72,
+    height: 50,
+    className: 'marquee-logo-paperheros',
+    href: '/projects',
+  },
 ]
 
 // Repeat 4x per track group to create a seamless continuous scrolling ribbon
@@ -850,7 +859,7 @@ export default function HomePage() {
         <section className="audience-strip" aria-label="Target industries and businesses">
           <div className="container audience-strip-inner">
             <span className="audience-label">
-              Built for startups &nbsp;•&nbsp; SMEs &nbsp;•&nbsp; Growing teams
+              Built for startups &nbsp;•&nbsp; Growing teams
             </span>
 
             <div className="industry-pills-row">
