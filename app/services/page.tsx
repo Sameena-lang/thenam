@@ -1,11 +1,17 @@
-'use client'
-
-import { useState, useEffect } from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import DynamicContentBlock from '@/components/DynamicContentBlock'
+import JsonLd from '@/components/JsonLd'
+import { getPublicServices } from '@/lib/public-services'
+import {
+  buildBreadcrumbSchema,
+  buildServicesSchema,
+  createPageMetadata,
+  getRequestOrigin,
+} from '@/lib/seo'
 import {
   Monitor,
   Cpu,
@@ -18,117 +24,50 @@ import {
   Sparkles,
 } from 'lucide-react'
 
-const DEFAULT_SERVICE_CATEGORIES = [
-  {
-    id: 'web-development',
-    icon: Monitor,
-    colorClass: 'cyan',
-    title: 'Web Development',
-    subtitle: '',
-    imageUrl: '/services/media_1793177571454_be4ff352.jpg',
-    imageAlt: 'Web Development - Thenam Software Solutions',
-    description:
-      'Build fast, responsive and SEO-friendly websites using Next.js, React and modern web technologies.',
-    features: [
-      'Business & Corporate Websites',
-      'Landing Pages & Web Apps',
-      'E-Commerce Development',
-      'SEO & Performance Optimization',
-    ],
-  },
-  {
-    id: 'ai-machine-learning',
-    icon: Cpu,
-    colorClass: 'green',
-    title: 'AI & Machine Learning',
-    badge: 'High Impact',
-    subtitle: '',
-    imageUrl: '/services/ai-machine-learning.jpg',
-    imageAlt: 'AI & Machine Learning - Thenam Software Solutions',
-    description:
-      'Develop intelligent AI solutions, machine learning models and chatbots to automate business operations.',
-    features: [
-      'AI Chatbots & Virtual Assistants',
-      'Machine Learning Solutions',
-      'Document Processing & OCR',
-      'Predictive Analytics',
-    ],
-  },
-  {
-    id: 'custom-software',
-    icon: Code2,
-    colorClass: 'blue',
-    title: 'Custom Software Development',
-    badge: 'Enterprise Grade',
-    subtitle: '',
-    imageUrl: '/services/custom-software.jpg',
-    imageAlt: 'Custom Software Development - Thenam Software Solutions',
-    description:
-      'Build secure, scalable custom software tailored to your business requirements.',
-    features: [
-      'Custom Business Applications',
-      'CRM & ERP Development',
-      'Inventory Management Systems',
-      'API Integration',
-    ],
-  },
-  {
-    id: 'business-automation',
-    icon: Cog,
-    colorClass: 'lime',
-    title: 'Business Automation',
-    badge: 'Save 20+ hrs/wk',
-    subtitle: '',
-    imageUrl: '/services/media_1793177731362_e9e3a465.jpg',
-    imageAlt: 'Business Automation - Thenam Software Solutions',
-    description:
-      'Streamline business operations with intelligent workflow automation and business process solutions.',
-    features: [
-      'WhatsApp Automation',
-      'Workflow Automation',
-      'Automated Invoicing & Payments',
-      'Third-Party Integrations',
-    ],
-  },
-  {
-    id: 'mobile-apps',
-    icon: Smartphone,
-    colorClass: 'cyan',
-    title: 'Mobile App Development',
-    badge: 'iOS & Android',
-    subtitle: '',
-    imageUrl: '/services/media_1793177742676_42188474.jpg',
-    imageAlt: 'Mobile App Development - Thenam Software Solutions',
-    description:
-      'Create high-performance Android and iOS applications with seamless user experiences.',
-    features: [
-      'Android & iOS Apps',
-      'Cross-Platform Development',
-      'Mobile UI/UX Design',
-      'App Integration & Deployment',
-    ],
-  },
-  {
-    id: 'cloud-devops',
-    icon: Cloud,
-    colorClass: 'green',
-    title: 'Cloud & DevOps Solutions',
-    badge: '99.99% Uptime',
-    subtitle: '',
-    imageUrl: '/services/cloud-devops.png',
-    imageAlt: 'Cloud & DevOps Solutions - Thenam Software Solutions',
-    description:
-      'Deliver secure, scalable cloud infrastructure and automated DevOps solutions for reliable deployment.',
-    features: [
-      'AWS & Google Cloud',
-      'CI/CD Automation',
-      'Docker & Kubernetes',
-      'Cloud Security & Optimization',
-    ],
-  },
-]
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
-const ICON_MAP: Record<string, React.ComponentType<{ size?: number | string; style?: React.CSSProperties; className?: string }>> = {
+export const metadata: Metadata = createPageMetadata({
+  title: 'Software Development Services in Chennai | Thenam',
+  description:
+    'Custom software development services in Chennai covering web and app development, AI agents, CRM/ERP software, business automation, and cloud engineering.',
+  path: '/services',
+  keywords: [
+    'Software development services in Chennai',
+    'Custom software development company in Chennai',
+    'Web development company in Chennai',
+    'Mobile app development company in Chennai',
+    'AI development company in Chennai',
+  ],
+  image: '/services/services-hero-bg.jpg',
+  imageAlt: 'Software development services in Chennai by Thenam Software Solutions',
+})
+
+const SERVICE_RELATED_LINKS: Record<string, { href: string; label: string }> = {
+  'web-development': { href: '/services/web-development', label: 'Web Development Service' },
+  'ai-machine-learning': { href: '/services/ai-agent-development', label: 'AI Agent Development' },
+  'custom-software': { href: '/services/custom-software-development', label: 'Custom Software Service' },
+  'business-automation': { href: '/services/business-automation', label: 'Business Automation Service' },
+  'mobile-apps': { href: '/services/mobile-app-development', label: 'Mobile App Development' },
+  'cloud-devops': { href: '/about', label: 'About Our Engineering' },
+}
+
+const SERVICE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/services/media_1793177571454_be4ff352.jpg': { width: 705, height: 534 },
+  '/services/web-development.jpg': { width: 705, height: 534 },
+  '/services/ai-machine-learning.jpg': { width: 513, height: 525 },
+  '/services/custom-software.jpg': { width: 927, height: 536 },
+  '/services/media_1793177731362_e9e3a465.jpg': { width: 1024, height: 682 },
+  '/services/business-automation.jpg': { width: 1024, height: 682 },
+  '/services/media_1793177742676_42188474.jpg': { width: 1024, height: 543 },
+  '/services/mobile-app-development.jpg': { width: 1024, height: 543 },
+  '/services/cloud-devops.png': { width: 528, height: 534 },
+}
+
+const ICON_MAP: Record<
+  string,
+  React.ComponentType<{ size?: number | string; style?: React.CSSProperties; className?: string }>
+> = {
   Monitor,
   Cpu,
   Code2,
@@ -137,73 +76,26 @@ const ICON_MAP: Record<string, React.ComponentType<{ size?: number | string; sty
   Cloud,
 }
 
-interface ServiceCategoryItem {
-  id: string
-  icon: React.ComponentType<{ size?: number | string; style?: React.CSSProperties; className?: string }>
-  colorClass: string
-  title: string
-  badge?: string
-  subtitle: string
-  description: string
-  features: string[]
-  imageUrl?: string | null
-  imageAlt?: string | null
-}
-
-export default function ServicesPage() {
-  const [selectedService, setSelectedService] = useState('web')
-  const [serviceCategories, setServiceCategories] = useState<ServiceCategoryItem[]>(DEFAULT_SERVICE_CATEGORIES)
-
-  // Fetch live services from database with fallback to default categories
-  useEffect(() => {
-    let isMounted = true
-    fetch('/api/services')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load services')
-        return res.json()
-      })
-      .then((data) => {
-        if (isMounted && data.services && Array.isArray(data.services) && data.services.length > 0) {
-          const mapped = data.services.map((s: {
-            id: string
-            icon_name?: string
-            color_class?: string
-            title: string
-            badge?: string
-            subtitle: string
-            description: string
-            features: string[]
-            image_url?: string | null
-            image_alt?: string | null
-          }) => {
-            const defaultMatch = DEFAULT_SERVICE_CATEGORIES.find((d) => d.id === s.id)
-            return {
-              id: s.id,
-              icon: (s.icon_name && ICON_MAP[s.icon_name]) ? ICON_MAP[s.icon_name] : Monitor,
-              colorClass: s.color_class || 'cyan',
-              title: s.title,
-              badge: s.badge,
-              subtitle: s.subtitle,
-              description: s.description,
-              features: Array.isArray(s.features) ? s.features : [],
-              imageUrl: s.image_url || defaultMatch?.imageUrl || null,
-              imageAlt: s.image_alt || defaultMatch?.imageAlt || null,
-            }
-          })
-          setServiceCategories(mapped)
-        }
-      })
-      .catch((err) => {
-        console.warn('Services live fetch error; using fallback:', err)
-      })
-
-    return () => {
-      isMounted = false
-    }
-  }, [])
+export default async function ServicesPage() {
+  const [serviceCategories, origin] = await Promise.all([
+    getPublicServices(),
+    getRequestOrigin(),
+  ])
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema(
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Services', path: '/services' },
+            ],
+            origin
+          ),
+          buildServicesSchema(serviceCategories, origin),
+        ]}
+      />
       <Header />
 
       <main>
@@ -225,9 +117,12 @@ export default function ServicesPage() {
                 OUR CAPABILITIES &amp; EXPERTISE
               </span>
               <h1 className="inner-hero-title">
-                Services designed to <span className="accent-cyan">accelerate</span> your{' '}
+                Software development <span className="accent-cyan">services</span> in Chennai for{' '}
                 <span className="accent-lime">business growth.</span>
               </h1>
+              <p className="inner-hero-desc">
+                Explore web and app development, custom AI agents, bespoke business software, workflow automation, mobile apps, and cloud solutions engineered by our team.
+              </p>
               <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <Link href="/contact" className="quote-btn">
                   <span>Get a Free Project Quote</span>
@@ -243,7 +138,7 @@ export default function ServicesPage() {
         </section>
 
         {/* ========================================================
-            DETAILED SERVICES LIST
+            DETAILED SERVICES LIST ("Explore our core offerings.")
             ======================================================== */}
         <section className="inner-white-section" id="services-list">
           <div className="container">
@@ -256,67 +151,194 @@ export default function ServicesPage() {
                 </h2>
               </div>
               <p className="section-desc-light" style={{ maxWidth: '440px' }}>
-                Every solution is designed with scalability, data privacy, and measurable return on investment from day one.
+                Custom business software, web development, mobile applications, and digital transformation services engineered in Chennai with scalability and ROI from day one.{' '}
+                <Link href="/projects" style={{ color: '#0284c7', fontWeight: 600 }}>
+                  Explore client projects
+                </Link>{' '}
+                or{' '}
+                <Link href="/products" style={{ color: '#0284c7', fontWeight: 600 }}>
+                  view software products
+                </Link>.
               </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', gap: '28px' }}>
-              {serviceCategories.map((service) => {
-                const Icon = service.icon
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))',
+                gap: '28px',
+              }}
+            >
+              {serviceCategories.map((service, index) => {
+                const Icon = ICON_MAP[service.icon_name] || Monitor
+                const showBadge =
+                  Boolean(service.badge) &&
+                  !service.badge.includes('₹') &&
+                  !service.badge.includes('Rs.') &&
+                  !/starting|from\s*[₹$]/i.test(service.badge)
+
                 return (
-                  <article key={service.id} id={service.id} className="service-box-card" style={{ minHeight: '380px', padding: '32px 28px 28px' }}>
+                  <article
+                    key={service.id}
+                    id={service.id}
+                    className="service-box-card"
+                    style={{
+                      minHeight: '420px',
+                      padding: '28px 26px 26px',
+                      borderTop: index % 2 === 0 ? '3px solid #00c9f2' : '3px solid #84cc16',
+                    }}
+                  >
                     <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '20px' }}>
-                        <div className={`service-icon-wrap ${service.colorClass}`} style={{ margin: 0 }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          marginBottom: '18px',
+                        }}
+                      >
+                        <div className={`service-icon-wrap ${service.color_class}`} style={{ margin: 0 }}>
                           <Icon size={24} />
                         </div>
-                        {service.badge && (
-                          <span style={{
-                            fontSize: '11px',
-                            fontWeight: '800',
-                            padding: '4px 10px',
-                            borderRadius: '20px',
-                            background: service.badge?.includes('Rs.') || service.badge?.includes('\u20b9') ? '#ecfdf5' : '#f1f5f9',
-                            color: service.badge?.includes('Rs.') || service.badge?.includes('\u20b9') ? '#059669' : '#0284c7',
-                            border: '1px solid currentColor',
-                          }}>
+                        {showBadge ? (
+                          <span
+                            style={{
+                              fontSize: '11px',
+                              fontWeight: '800',
+                              padding: '5px 12px',
+                              borderRadius: '999px',
+                              background: '#f0f9ff',
+                              color: '#0284c7',
+                              border: '1px solid #bae6fd',
+                            }}
+                          >
                             {service.badge}
+                          </span>
+                        ) : (
+                          <span
+                            style={{
+                              fontSize: '11px',
+                              fontWeight: '700',
+                              color: '#64748b',
+                              letterSpacing: '0.08em',
+                            }}
+                          >
+                            0{index + 1}
                           </span>
                         )}
                       </div>
 
-                      {service.imageUrl && (
-                        <div className="service-card-media-wrap" style={{ height: '180px', marginBottom: '18px', borderRadius: '10px', overflow: 'hidden' }}>
-                          <img
-                            src={service.imageUrl}
-                            alt={service.imageAlt || `${service.title} - Thenam Software Solutions`}
-                            className="service-card-img"
-                            loading="lazy"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
+                      {service.image_url && (
+                        <div
+                          className="service-card-media-wrap"
+                          style={{
+                            height: '200px',
+                            marginBottom: '20px',
+                            borderRadius: '12px',
+                            overflow: 'hidden',
+                            border: '1px solid #e2e8f0',
+                          }}
+                        >
+                          {(() => {
+                            const dims =
+                              (service.image_url && SERVICE_IMAGE_DIMENSIONS[service.image_url]) ||
+                              { width: 927, height: 536 }
+                            return (
+                              <img
+                                src={service.image_url}
+                                alt={service.image_alt || `${service.title} - Thenam Software Solutions`}
+                                className="service-card-img"
+                                width={dims.width}
+                                height={dims.height}
+                                loading={index < 3 ? 'eager' : 'lazy'}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                              />
+                            )
+                          })()}
                         </div>
                       )}
 
-                      <h3 className="service-card-title" style={{ fontSize: '20px', marginBottom: service.subtitle ? '6px' : '12px' }}>{service.title}</h3>
+                      <h3
+                        className="service-card-title"
+                        style={{ fontSize: '21.5px', fontWeight: 800, color: '#0f172a', marginBottom: service.subtitle ? '6px' : '12px' }}
+                      >
+                        {service.title}
+                      </h3>
                       {service.subtitle ? (
-                        <p style={{ fontSize: '13px', color: '#0284c7', fontWeight: '600', marginBottom: '12px' }}>{service.subtitle}</p>
+                        <p
+                          style={{
+                            fontSize: '13.5px',
+                            color: '#0284c7',
+                            fontWeight: '700',
+                            marginBottom: '10px',
+                          }}
+                        >
+                          {service.subtitle}
+                        </p>
                       ) : null}
 
-                      <p className="service-card-desc" style={{ fontSize: '13px', lineHeight: '1.65', marginBottom: '20px' }}>{service.description}</p>
+                      <p
+                        className="service-card-desc"
+                        style={{ fontSize: '14px', lineHeight: '1.68', color: '#475569', marginBottom: '20px' }}
+                      >
+                        {service.description}
+                      </p>
 
-                      <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <div
+                        style={{
+                          borderTop: '1px solid #e2e8f0',
+                          paddingTop: '16px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '9px',
+                        }}
+                      >
                         {service.features.map((feat, i) => (
-                          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#334155' }}>
-                            <CheckCircle2 size={14} style={{ color: '#10b981', flexShrink: 0 }} />
+                          <div
+                            key={i}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '9px',
+                              fontSize: '13px',
+                              fontWeight: 500,
+                              color: '#1e293b',
+                            }}
+                          >
+                            <CheckCircle2 size={15} style={{ color: '#10b981', flexShrink: 0 }} />
                             <span>{feat}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
-                    <div className="service-card-foot" style={{ marginTop: '28px' }}>
-                      <span style={{ fontSize: '12px', fontWeight: '700', color: '#64748b' }}>Customized for your needs</span>
-                      <Link href="/contact" className="view-all-link" style={{ fontSize: '12.5px' }}>
+                    <div className="service-card-foot" style={{ marginTop: '28px', paddingTop: '16px', borderTop: '1px solid #f1f5f9', gap: '12px', flexWrap: 'wrap' }}>
+                      <Link
+                        href={SERVICE_RELATED_LINKS[service.id]?.href || '/projects'}
+                        style={{
+                          fontSize: '12.5px',
+                          fontWeight: 700,
+                          color: '#0284c7',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        {SERVICE_RELATED_LINKS[service.id]?.label || 'View Portfolio'} →
+                      </Link>
+                      <Link
+                        href="/contact"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          fontSize: '13px',
+                          fontWeight: 700,
+                          color: '#ffffff',
+                          background: '#0f172a',
+                          padding: '8px 14px',
+                          borderRadius: '8px',
+                          textDecoration: 'none',
+                        }}
+                      >
                         <span>Request Quote</span>
                         <ArrowRight size={13} />
                       </Link>
@@ -334,6 +356,103 @@ export default function ServicesPage() {
               headingHighlight="Offerings"
               description="Explore specialized service models, case studies, and enterprise solutions customized for our clients."
             />
+          </div>
+        </section>
+
+        {/* ========================================================
+            ENGINEERING DELIVERY WORKFLOW (NAVY CONTRAST BAND)
+            ======================================================== */}
+        <section
+          style={{
+            background: '#031422',
+            color: '#ffffff',
+            padding: '84px 0',
+            borderTop: '1px solid #162642',
+          }}
+          aria-label="Our Software Engineering Process"
+        >
+          <div className="container">
+            <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 48px' }}>
+              <span className="section-eyebrow" style={{ color: '#00c9f2' }}>
+                DELIVERY METHODOLOGY
+              </span>
+              <h2
+                style={{
+                  fontFamily: 'var(--font-jakarta), var(--font-inter), sans-serif',
+                  fontSize: 'clamp(28px, 3.6vw, 42px)',
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  margin: '0 0 12px',
+                  color: '#ffffff',
+                }}
+              >
+                How we take software from <span className="accent-cyan">idea</span> to{' '}
+                <span className="accent-lime">production.</span>
+              </h2>
+              <p style={{ fontSize: '15px', color: '#94a3b8', lineHeight: 1.65, margin: 0 }}>
+                Structured engineering milestones, weekly demos, and transparent documentation for every client in Chennai and globally.
+              </p>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+                gap: '20px',
+              }}
+            >
+              {[
+                {
+                  step: '01',
+                  title: 'Discovery & Architecture',
+                  desc: 'Map business workflows, system requirements, database design, and delivery milestones clearly before coding starts.',
+                },
+                {
+                  step: '02',
+                  title: 'UX Systems & Prototyping',
+                  desc: 'Design responsive interfaces, component libraries, and conversion flows built for desktop and mobile clarity.',
+                },
+                {
+                  step: '03',
+                  title: 'Full-Stack & AI Sprints',
+                  desc: 'Ship production code in agile cycles covering Next.js frontends, custom APIs, mobile apps, and AI agents.',
+                },
+                {
+                  step: '04',
+                  title: 'Launch, Security & Scale',
+                  desc: 'Execute QA, SEO/performance tuning, cloud deployment, and ongoing operational support.',
+                },
+              ].map((item, idx) => (
+                <div
+                  key={item.step}
+                  style={{
+                    background: '#07172a',
+                    border: '1px solid #1a3352',
+                    borderRadius: '16px',
+                    padding: '26px 24px',
+                  }}
+                >
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      fontSize: '13px',
+                      fontWeight: 800,
+                      color: idx % 2 === 0 ? '#00c9f2' : '#9ee535',
+                      letterSpacing: '0.12em',
+                      marginBottom: '12px',
+                    }}
+                  >
+                    STEP {item.step}
+                  </span>
+                  <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#ffffff', margin: '0 0 10px' }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ fontSize: '13.5px', lineHeight: 1.65, color: '#94a3b8', margin: 0 }}>
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

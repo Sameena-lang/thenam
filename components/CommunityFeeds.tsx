@@ -34,7 +34,7 @@ export default function CommunityFeeds() {
   const instagramPosts = [
     {
       id: 'ig-1',
-      image: '/social/insta-analyst.jpg',
+      image: '/social/insta-analyst.webp',
       badge: 'HIRING',
       title: 'We Are Hiring! Business Analyst Intern',
       subtitle: 'Analyze. Solve. Make an Impact.',
@@ -45,7 +45,7 @@ export default function CommunityFeeds() {
     },
     {
       id: 'ig-2',
-      image: '/social/insta-dev.jpg',
+      image: '/social/insta-dev.webp',
       badge: 'CAREERS',
       title: 'We Are Hiring! Full Stack Developer',
       subtitle: 'Build. Code. Create. Grow! React · Next.js · Node.js',
@@ -56,7 +56,7 @@ export default function CommunityFeeds() {
     },
     {
       id: 'ig-3',
-      image: '/social/insta-placement.jpg',
+      image: '/social/insta-placement.webp',
       badge: 'SUCCESS',
       title: 'Congratulations Naveen K',
       subtitle: 'Placed as Junior Backend Developer',
@@ -70,7 +70,7 @@ export default function CommunityFeeds() {
   const youtubeVideos = [
     {
       id: 'yt-1',
-      thumb: '/social/yt-ai-agents.jpg',
+      thumb: '/social/yt-ai-agents.webp',
       title: 'Building Real-Time AI Agents & Multi-Platform Web Apps',
       badge: '1080p Ultra HD',
       duration: '14:20',
@@ -81,7 +81,7 @@ export default function CommunityFeeds() {
     },
     {
       id: 'yt-2',
-      thumb: '/social/yt-cloud-arch.jpg',
+      thumb: '/social/yt-cloud-arch.webp',
       title: 'Next-Gen Cloud Architecture & Microservices Deployment',
       badge: '60fps HD',
       duration: '11:45',
@@ -225,7 +225,7 @@ export default function CommunityFeeds() {
               {/* Profile Row: Real stats & Verified Handle */}
               <div className="social-profile-row">
                 <div className="profile-avatar-wrap ring-instagram">
-                  <img src="/thenam-logo.png" alt="Thenam Software Solutions" className="profile-avatar-img" />
+                  <img src="/thenam-logo.png" alt="Thenam Software Solutions" width={518} height={135} className="profile-avatar-img" />
                 </div>
                 <div className="profile-info-wrap">
                   <div className="profile-name-row">
@@ -250,7 +250,7 @@ export default function CommunityFeeds() {
                   <span>Harishwaran. P (CEO) · Jayamurugan V (Founder)</span>
                 </div>
                 <div className="ig-compact-bio-sub">
-                  <span>🌐 AI | Web | Cloud · Porur, Chennai 600116</span>
+                  <span>🌐 AI | Web | Cloud · Alapakkam, Porur, Chennai 600116</span>
                 </div>
               </div>
 
@@ -269,7 +269,7 @@ export default function CommunityFeeds() {
                       title={post.title}
                     >
                       <div className="ig-compact-img-wrap">
-                        <img src={post.image} alt={post.title} className="ig-compact-img" />
+                        <img src={post.image} alt={post.title} width={1024} height={1024} className="ig-compact-img" />
                         <span className="ig-compact-badge">{post.badge}</span>
 
                         {/* Hover Overlay */}
@@ -338,7 +338,7 @@ export default function CommunityFeeds() {
               {/* Profile Bar */}
               <div className="social-profile-row">
                 <div className="profile-avatar-wrap ring-linkedin">
-                  <img src="/thenam-logo.png" alt="Thenam Software Solutions" className="profile-avatar-img" />
+                  <img src="/thenam-logo.png" alt="Thenam Software Solutions" width={518} height={135} className="profile-avatar-img" />
                 </div>
                 <div className="profile-info-wrap">
                   <div className="profile-name-row">
@@ -362,7 +362,7 @@ export default function CommunityFeeds() {
                     <div key={post.id} className="li-post-card">
                       <div className="li-post-meta">
                         <div className="li-author-avatar">
-                          <img src="/thenam-logo.png" alt="Author" />
+                          <img src="/thenam-logo.png" alt="Thenam Software Solutions" width={518} height={135} />
                         </div>
                         <div>
                           <span className="li-author-name">Thenam Software Solutions</span>
@@ -461,7 +461,7 @@ export default function CommunityFeeds() {
               {/* Profile Bar */}
               <div className="social-profile-row">
                 <div className="profile-avatar-wrap ring-youtube">
-                  <img src="/thenam-logo.png" alt="Thenam Software Solutions" className="profile-avatar-img" />
+                  <img src="/thenam-logo.png" alt="Thenam Software Solutions" width={518} height={135} className="profile-avatar-img" />
                 </div>
                 <div className="profile-info-wrap">
                   <div className="profile-name-row">
@@ -489,7 +489,7 @@ export default function CommunityFeeds() {
                     aria-label={video.title}
                   >
                     <div className="yt-thumb-wrap">
-                      <img src={video.thumb} alt={video.title} className="yt-thumb-img" />
+                      <img src={video.thumb} alt={video.title} width={1376} height={768} className="yt-thumb-img" />
                       <div className="yt-play-chip">
                         <Play size={14} fill="white" />
                       </div>
@@ -499,7 +499,7 @@ export default function CommunityFeeds() {
 
                     <div className="yt-video-info">
                       <span className="yt-video-category">{video.category}</span>
-                      <h4 className="yt-video-title">{video.title}</h4>
+                      <h3 className="yt-video-title">{video.title}</h3>
                       <div className="yt-video-stats">
                         <Eye size={12} />
                         <span>{video.views}</span>

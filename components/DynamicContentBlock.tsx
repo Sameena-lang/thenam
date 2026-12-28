@@ -228,6 +228,8 @@ export default function DynamicContentBlock({
                 <img
                   src={item.image_url}
                   alt={item.image_alt || item.title}
+                  width={800}
+                  height={450}
                   style={{
                     width: '100%',
                     height: '100%',
@@ -247,10 +249,9 @@ export default function DynamicContentBlock({
                       fontWeight: 800,
                       textTransform: 'uppercase',
                       letterSpacing: '0.04em',
-                      background: 'rgba(5, 12, 24, 0.88)',
+                      background: '#050c18',
                       color: '#00c9f2',
-                      border: '1px solid rgba(0, 201, 242, 0.4)',
-                      backdropFilter: 'blur(6px)',
+                      border: '1px solid rgba(0, 201, 242, 0.45)',
                       zIndex: 2,
                     }}
                   >

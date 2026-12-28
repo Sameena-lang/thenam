@@ -5,17 +5,33 @@ import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
 import CollaborationSection from '@/components/CollaborationSection'
 import DynamicContentBlock from '@/components/DynamicContentBlock'
-import { Sparkles, ArrowRight, Handshake } from 'lucide-react'
+import JsonLd from '@/components/JsonLd'
+import { Sparkles, ArrowRight } from 'lucide-react'
+import { buildBreadcrumbSchema, createPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Collaboration & Partnerships | Thenam Software Solutions',
+export const metadata: Metadata = createPageMetadata({
+  title: 'Technology Partnerships & Alliances | Thenam Chennai',
   description:
-    'Collaborate with Thenam Software Solutions. Dedicated engineering pods, startup MVP co-creation, enterprise cloud & AI alliances, and academic R&D across Tamil Nadu and globally.',
-}
+    'Collaborate with Thenam Software Solutions in Chennai on co-engineered web platforms, startup MVPs, AI workflows, and digital transformation programs.',
+  path: '/collaboration',
+  keywords: [
+    'Technology partnerships Chennai',
+    'Co-engineering software partners',
+    'Digital transformation collaborations',
+  ],
+  image: '/images/digital-handshake.jpg',
+  imageAlt: 'Thenam Software Solutions technology collaboration and partnership ecosystem',
+})
 
 export default function CollaborationPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Collaboration', path: '/collaboration' },
+        ])}
+      />
       <Header />
 
       <main>

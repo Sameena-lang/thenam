@@ -34,6 +34,8 @@ export default function Footer() {
         alt=""
         aria-hidden="true"
         className="footer-leaf-art"
+        width={188}
+        height={440}
       />
 
       <div className="container footer-main">
@@ -57,44 +59,48 @@ export default function Footer() {
 
         {/* Quick Links */}
         <div className="footer-col">
-          <h4 className="footer-heading">Quick Links</h4>
+          <p className="footer-heading">Quick Links</p>
           <ul className="footer-nav">
             <li><Link href="/">Home</Link></li>
             <li><Link href="/services">Services</Link></li>
             <li><Link href="/products">Products</Link></li>
+            <li><Link href="/projects">Projects</Link></li>
+            <li><Link href="/insights">Insights &amp; Guides</Link></li>
             <li><Link href="/about">About Us</Link></li>
             <li><Link href="/careers">Careers</Link></li>
             <li><Link href="/collaboration">Collaboration</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
           </ul>
         </div>
 
         {/* Our Services */}
         <div className="footer-col">
-          <h4 className="footer-heading">Our Services</h4>
+          <p className="footer-heading">Our Services</p>
           <ul className="footer-nav">
-            <li><Link href="/services#web-development">Web Development</Link></li>
-            <li><Link href="/services#ai-machine-learning">AI & Machine Learning</Link></li>
-            <li><Link href="/services#custom-software">Custom Software</Link></li>
-            <li><Link href="/services#business-automation">Business Automation</Link></li>
-            <li><Link href="/services#digital-marketing">Digital Marketing</Link></li>
+            <li><Link href="/services/web-development">Web &amp; App Development</Link></li>
+            <li><Link href="/services/ai-agent-development">Custom AI Agents</Link></li>
+            <li><Link href="/services/custom-software-development">Custom Software Development</Link></li>
+            <li><Link href="/services/business-automation">Business Automation</Link></li>
+            <li><Link href="/services/mobile-app-development">Mobile App Development</Link></li>
+            <li><Link href="/services#cloud-devops">Cloud &amp; DevOps Solutions</Link></li>
           </ul>
         </div>
 
         {/* Contact Us */}
         <div className="footer-col footer-contact-col">
-          <h4 className="footer-heading">Contact Us</h4>
+          <p className="footer-heading">Contact Us</p>
           <ul className="footer-contact-list">
             <li>
               <MapPin size={14} className="contact-icon" />
-              <span>Chennai, Tamil Nadu, India</span>
+              <span>28, Ponniyamman Koil Street, Alapakkam, Porur, Chennai, Tamil Nadu 600116</span>
             </li>
             <li>
               <Mail size={14} className="contact-icon" />
-              <a href="mailto:hello@thenamsoft.com">hello@thenamsoft.com</a>
+              <a href="mailto:admin@thenamsoftwaresolutions.com">admin@thenamsoftwaresolutions.com</a>
             </li>
             <li>
               <Phone size={14} className="contact-icon" />
-              <a href="tel:+919876543210">+91 98765 43210</a>
+              <a href="tel:+919791656408">+91 97916 56408</a>
             </li>
           </ul>
 
@@ -137,7 +143,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://wa.me/916380456410"
+              href="https://wa.me/919791656408"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
@@ -153,7 +159,7 @@ export default function Footer() {
 
         {/* Stay Updated / Newsletter */}
         <div className="footer-col newsletter-col">
-          <h4 className="footer-heading">Stay Updated</h4>
+          <p className="footer-heading">Stay Updated</p>
           <p className="newsletter-desc">
             Get the latest updates, insights and opportunities.
           </p>

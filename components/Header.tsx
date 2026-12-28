@@ -190,6 +190,7 @@ export default function Header() {
                         <img
                           src="/thenam-logo-transparent.png"
                           alt=""
+                          aria-hidden="true"
                           className={`nav-pill-leaf ${active ? 'active-leaf' : 'inactive-leaf'}`}
                           width="16"
                           height="16"

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import {
   Briefcase,
+  GraduationCap,
   Search,
   RefreshCw,
   ExternalLink,
@@ -24,12 +25,23 @@ interface Application {
   created_at: string
 }
 
+type TrackFilter = 'all' | 'internship' | 'employee'
+
+function getApplicationTrack(app: Application): 'internship' | 'employee' | 'unspecified' {
+  const level = (app.experience_level || '').trim().toLowerCase()
+  if (level.includes('intern')) return 'internship'
+  if (level.includes('employee')) return 'employee'
+  if (/\bintern\b|\binternship\b/i.test(app.role)) return 'internship'
+  return 'unspecified'
+}
+
 export default function AdminApplicationsPage() {
   const [apps, setApps] = useState<Application[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
+  const [typeFilter, setTypeFilter] = useState<TrackFilter>('all')
 
   const fetchApps = useCallback(async () => {
     setLoading(true)
@@ -131,8 +143,29 @@ export default function AdminApplicationsPage() {
           </div>
 
           <select
+            value={typeFilter}
+            onChange={(e) => setTypeFilter(e.target.value as TrackFilter)}
+            aria-label="Filter by application type"
+            style={{
+              height: '40px',
+              padding: '0 12px',
+              borderRadius: '8px',
+              border: '1px solid #cbd5e1',
+              background: '#ffffff',
+              fontSize: '13px',
+              color: '#334155',
+              outline: 'none',
+            }}
+          >
+            <option value="all">All Types</option>
+            <option value="internship">Internship Applications</option>
+            <option value="employee">Employee Applications</option>
+          </select>
+
+          <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
+            aria-label="Filter by application status"
             style={{
               height: '40px',
               padding: '0 12px',
@@ -155,13 +188,21 @@ export default function AdminApplicationsPage() {
       </div>
 
       {/* Applications Table */}
+      {(() => {
+        const visibleApps = apps.filter((app) => {
+          if (typeFilter === 'all') return true
+          return getApplicationTrack(app) === typeFilter
+        })
+
+        return (
       <div className="adm-card">
         <div className="adm-table-wrap">
           <table className="adm-table">
             <thead>
               <tr>
                 <th>Applicant</th>
-                <th>Role Applied For</th>
+                <th>Type</th>
+                <th>Role / Domain</th>
                 <th>Portfolio / Links</th>
                 <th>Status</th>
                 <th>Submitted</th>
@@ -171,18 +212,20 @@ export default function AdminApplicationsPage() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '36px', color: '#94a3b8' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '36px', color: '#94a3b8' }}>
                     Loading candidate applications...
                   </td>
                 </tr>
-              ) : apps.length === 0 ? (
+              ) : visibleApps.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '36px', color: '#94a3b8' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '36px', color: '#94a3b8' }}>
                     No applications recorded yet.
                   </td>
                 </tr>
               ) : (
-                apps.map((app) => (
+                visibleApps.map((app) => {
+                  const track = getApplicationTrack(app)
+                  return (
                   <tr key={app.id}>
                     <td>
                       <strong style={{ display: 'block', color: '#0f172a' }}>{app.full_name}</strong>
@@ -190,9 +233,77 @@ export default function AdminApplicationsPage() {
                       <div style={{ fontSize: '11px', color: '#94a3b8' }}>{app.phone}</div>
                     </td>
                     <td>
-                      <span style={{ fontSize: '13px', fontWeight: '700', color: '#0284c7' }}>
+                      {track === 'internship' ? (
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            fontSize: '11.5px',
+                            fontWeight: 700,
+                            padding: '4px 10px',
+                            borderRadius: '999px',
+                            background: '#e0f2fe',
+                            color: '#0369a1',
+                            border: '1px solid #bae6fd',
+                          }}
+                        >
+                          <GraduationCap size={12} />
+                          <span>Internship</span>
+                        </span>
+                      ) : track === 'employee' ? (
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            fontSize: '11.5px',
+                            fontWeight: 700,
+                            padding: '4px 10px',
+                            borderRadius: '999px',
+                            background: '#ecfccb',
+                            color: '#3f6212',
+                            border: '1px solid #bef264',
+                          }}
+                        >
+                          <Briefcase size={12} />
+                          <span>Employee</span>
+                        </span>
+                      ) : (
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            fontSize: '11.5px',
+                            fontWeight: 600,
+                            padding: '4px 10px',
+                            borderRadius: '999px',
+                            background: '#f1f5f9',
+                            color: '#475569',
+                            border: '1px solid #e2e8f0',
+                          }}
+                        >
+                          Unspecified
+                        </span>
+                      )}
+                    </td>
+                    <td>
+                      <span style={{ fontSize: '13px', fontWeight: '700', color: '#0284c7', display: 'block' }}>
                         {app.role}
                       </span>
+                      {app.message && (
+                        <p
+                          style={{
+                            fontSize: '11.5px',
+                            color: '#64748b',
+                            margin: '4px 0 0',
+                            maxWidth: '240px',
+                            lineHeight: 1.4,
+                          }}
+                        >
+                          {app.message}
+                        </p>
+                      )}
                     </td>
                     <td>
                       {app.portfolio_link ? (
@@ -259,12 +370,15 @@ export default function AdminApplicationsPage() {
                       </div>
                     </td>
                   </tr>
-                ))
+                  )
+                })
               )}
             </tbody>
           </table>
         </div>
       </div>
+        )
+      })()}
     </div>
   )
 }

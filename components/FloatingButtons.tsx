@@ -1,6 +1,6 @@
 'use client'
 
-const WA_NUMBER = '916380456410'
+const WA_NUMBER = '919791656408'
 const WA_MESSAGE = encodeURIComponent(
   "Hi! Welcome to Thenam Software Solutions 👋 How can we help you today? Please tell us which service you're interested in — Web Development, AI Solutions, Automation, or Software Development."
 )
