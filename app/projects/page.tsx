@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
+import CreativePortfolioCarousel from '@/components/CreativePortfolioCarousel'
 import JsonLd from '@/components/JsonLd'
 import { ALL_PROJECTS } from '@/lib/projects-data'
 import { getAllProjects } from '@/lib/db'
@@ -71,9 +72,6 @@ export default async function ProjectsIndexPage() {
                 Software development <span className="accent-cyan">portfolio</span> &amp;{' '}
                 <span className="accent-lime">case studies.</span>
               </h1>
-              <p className="inner-hero-desc">
-                Inspect shipped client builds across D2C e-commerce storefronts, digital booking portals, editorial websites, and custom CRM/ERP software systems.
-              </p>
               <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <Link href="/contact" className="quote-btn">
                   <span>Start Your Project</span>
@@ -314,6 +312,8 @@ export default async function ProjectsIndexPage() {
             )}
           </div>
         </section>
+
+        <CreativePortfolioCarousel variant="section" autoPlay={true} showHeading={false} showTeamHeading={true} />
 
         <CtaBanner />
       </main>

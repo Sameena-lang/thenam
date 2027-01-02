@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { db, recordNotification, recordAnalyticsEvent } from '@/lib/db'
+import { sendFormEmail } from '@/lib/mailer'
 import crypto from 'node:crypto'
 
 export async function POST(request: Request) {
@@ -97,6 +98,31 @@ export async function POST(request: Request) {
       referenceType: 'inquiries',
       isRead: 0,
       createdAt: now,
+    })
+
+    const isPartnership = String(serviceId).toLowerCase() === 'partnership'
+    const isContact = String(serviceId).toLowerCase() === 'contact'
+    const emailSubject = isPartnership
+      ? `Partnership Application: ${cleanName}${company ? ` (${String(company).trim()})` : ''}`
+      : isContact
+        ? `Contact Us Inquiry: ${cleanName}`
+        : `Project Quote Enquiry: ${cleanName} (${String(serviceName)})`
+
+    await sendFormEmail({
+      subject: emailSubject,
+      replyTo: cleanEmail,
+      fields: [
+        { label: 'Form Type', value: isPartnership ? 'Partnership Application' : isContact ? 'Contact Us' : 'Get a Free Quote / Project Enquiry' },
+        { label: 'Full Name', value: cleanName },
+        { label: 'Email Address', value: cleanEmail },
+        { label: 'Phone / WhatsApp', value: phone ? String(phone).trim() : null },
+        { label: 'Company / Organization', value: company ? String(company).trim() : null },
+        { label: 'Service / Category', value: String(serviceName) },
+        { label: 'Budget Tier', value: budgetTier ? String(budgetTier) : null },
+        { label: 'Timeline', value: timeline ? String(timeline) : null },
+        { label: 'NDA Requested', value: needNda ? 'Yes' : 'No' },
+        { label: 'Message / Details', value: String(message).trim() },
+      ],
     })
 
     return NextResponse.json({

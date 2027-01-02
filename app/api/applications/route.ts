@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { db, recordNotification } from '@/lib/db'
+import { sendFormEmail } from '@/lib/mailer'
 import crypto from 'node:crypto'
 
 export async function POST(request: Request) {
@@ -43,6 +44,36 @@ export async function POST(request: Request) {
       referenceType: 'applications',
       isRead: 0,
       createdAt: now,
+    })
+
+    await sendFormEmail({
+      subject: `Internship Application: ${cleanName} — ${cleanRole}`,
+      replyTo: String(email).trim().toLowerCase(),
+      fields: [
+        { label: 'Form Type', value: 'Internship Application' },
+        { label: 'Full Name', value: cleanName },
+        { label: 'Email Address', value: String(email).trim().toLowerCase() },
+        { label: 'Mobile / WhatsApp', value: String(phone).trim() },
+        { label: 'Internship Domain / Role', value: cleanRole },
+        { label: 'Portfolio / LinkedIn / GitHub', value: portfolioLink ? String(portfolioLink).trim() : null },
+        { label: 'Experience Level', value: experienceLevel ? String(experienceLevel).trim() : null },
+        { label: 'Brief Note', value: message ? String(message).trim() : null },
+      ],
+    })
+
+    await sendFormEmail({
+      subject: `Internship Application: ${cleanName} — ${cleanRole}`,
+      replyTo: String(email).trim().toLowerCase(),
+      fields: [
+        { label: 'Form Type', value: 'Internship Application' },
+        { label: 'Full Name', value: cleanName },
+        { label: 'Email Address', value: String(email).trim().toLowerCase() },
+        { label: 'Mobile / WhatsApp', value: String(phone).trim() },
+        { label: 'Internship Domain / Role', value: cleanRole },
+        { label: 'Portfolio / LinkedIn / GitHub', value: portfolioLink ? String(portfolioLink).trim() : null },
+        { label: 'Experience Level', value: experienceLevel ? String(experienceLevel).trim() : null },
+        { label: 'Brief Note', value: message ? String(message).trim() : null },
+      ],
     })
 
     return NextResponse.json({

@@ -5027,7 +5027,7 @@ html.light .video-wrapper-glass {
 .marquee-strip-section {
   width: 100%;
   position: relative;
-  background: #f8fafc;
+  background: linear-gradient(90deg, #00C9F2 0%, #00DFA5 50%, #A3E635 100%);
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
   border-radius: 0;
@@ -6089,6 +6089,7 @@ html.light .video-wrapper-glass {
   max-width: 650px;
   position: relative;
   z-index: 2;
+  transform: translateY(-40px);
 }
 
 .services-hero-with-bg .inner-hero-title {

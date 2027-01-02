@@ -494,10 +494,6 @@ export default function HomePage() {
                 <span className="accent-lime">forward.</span>
               </h1>
 
-              <p className="hero-desc">
-                Thenam Software Solutions is a software solutions company in Chennai building custom business software, responsive web and mobile applications, AI agents, and practical digital transformation systems.
-              </p>
-
               <div className="hero-btn-row" style={{ marginTop: '10px' }}>
                 <Link href="/services" className="explore-btn">
                   <span>Explore Our Services</span>
@@ -640,7 +636,7 @@ export default function HomePage() {
                         <Monitor size={18} />
                       </div>
                     </div>
-                    <h3 className="service-card-title">Web Development</h3>
+                    <h3 className="service-card-title">Web &amp; App Development</h3>
                   </div>
 
                   {/* Back side - on hover / flip */}
@@ -650,7 +646,7 @@ export default function HomePage() {
                         <div className="service-icon-wrap cyan mini">
                           <Monitor size={18} />
                         </div>
-                        <span className="service-back-title" aria-hidden="true">Web Development</span>
+                        <span className="service-back-title" aria-hidden="true">Web &amp; App Development</span>
                       </div>
                       <p className="service-back-desc">
                         Modern websites and web applications for businesses, startups and brands. Responsive, fast and SEO-ready.
@@ -689,7 +685,7 @@ export default function HomePage() {
                         <Cpu size={18} />
                       </div>
                     </div>
-                    <h3 className="service-card-title">AI & Machine Learning</h3>
+                    <h3 className="service-card-title">Custom AI Agents</h3>
                   </div>
 
                   {/* Back side - on hover / flip */}
@@ -1028,45 +1024,6 @@ export default function HomePage() {
                       </button>
                     </div>
                   </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Video 3 Feature Cards */}
-            <div className="video-features-row">
-              <div className="video-feature-box">
-                <div className="video-feature-icon">
-                  <Zap size={20} />
-                </div>
-                <div>
-                  <h3 className="video-feature-title">Rapid Turnaround</h3>
-                  <p className="video-feature-desc">
-                    Websites and MVPs engineered and deployed in 48 to 72 hours with top-tier Lighthouse scores.
-                  </p>
-                </div>
-              </div>
-
-              <div className="video-feature-box">
-                <div className="video-feature-icon lime">
-                  <Bot size={20} />
-                </div>
-                <div>
-                  <h3 className="video-feature-title">AI-Powered Systems</h3>
-                  <p className="video-feature-desc">
-                    Conversational agents, custom LLM workflows, and multi-modal models built for Indian languages.
-                  </p>
-                </div>
-              </div>
-
-              <div className="video-feature-box">
-                <div className="video-feature-icon mint">
-                  <Layers size={20} />
-                </div>
-                <div>
-                  <h3 className="video-feature-title">Scalable Architecture</h3>
-                  <p className="video-feature-desc">
-                    Cloud-native Next.js and API microservices with 99.9% uptime and zero maintenance headaches.
-                  </p>
                 </div>
               </div>
             </div>

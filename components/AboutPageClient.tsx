@@ -5,7 +5,6 @@ import Image from 'next/image'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CtaBanner from '@/components/CtaBanner'
-import CreativePortfolioCarousel from '@/components/CreativePortfolioCarousel'
 import ThenamGallerySection from '@/components/ThenamGallerySection'
 import DynamicContentBlock from '@/components/DynamicContentBlock'
 import {
@@ -42,9 +41,6 @@ export default function AboutPage() {
           </div>
 
           <div className="hero-glow-cyan" aria-hidden="true" />
-          
-          {/* Moving 3D coverflow carousel in the background */}
-          <CreativePortfolioCarousel variant="hero-bg" autoPlay={true} />
 
           <div className="container" style={{ position: 'relative', zIndex: 10, width: '100%' }}>
             <div className="inner-hero-content" style={{ maxWidth: '620px' }}>
@@ -87,11 +83,6 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-
-        {/* ========================================================
-            OUR CREATIVE PORTFOLIO (MOVING SPOTLIGHT CAROUSEL)
-            ======================================================== */}
-        <CreativePortfolioCarousel variant="section" autoPlay={true} />
 
         {/* ========================================================
             MOMENTS THAT DEFINE OUR JOURNEY (AUTHENTIC GALLERY SECTION)

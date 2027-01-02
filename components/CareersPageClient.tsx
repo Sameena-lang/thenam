@@ -161,9 +161,8 @@ export default function CareersPage() {
 
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-                gap: '24px',
+                maxWidth: '540px',
+                margin: '0 auto',
               }}
             >
               {/* Option 1: Internship Applications */}
@@ -201,48 +200,6 @@ export default function CareersPage() {
                     onClick={() => handleSelectApplication('internship')}
                     className="quote-btn"
                     aria-pressed={activeForm === 'internship'}
-                  >
-                    <span>Apply</span>
-                    <ArrowRight size={15} />
-                  </button>
-                </div>
-              </div>
-
-              {/* Option 2: Employee Applications */}
-              <div
-                style={{
-                  background: '#ffffff',
-                  border: activeForm === 'employee' ? '2px solid #84cc16' : '1px solid #e2e8f0',
-                  borderRadius: '18px',
-                  padding: '32px',
-                  boxShadow: '0 6px 22px rgba(15, 23, 42, 0.05)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '20px',
-                }}
-              >
-                <div>
-                  <div
-                    className="service-icon-wrap lime"
-                    style={{ margin: '0 0 18px', width: '48px', height: '48px', borderRadius: '12px' }}
-                  >
-                    <Briefcase size={24} />
-                  </div>
-                  <h3 style={{ fontSize: '21px', fontWeight: 800, color: '#0f172a', margin: '0 0 10px' }}>
-                    Employee Applications
-                  </h3>
-                  <p style={{ fontSize: '14.5px', lineHeight: 1.65, color: '#475569', margin: 0 }}>
-                    Submit a general employee application to share your department focus, engineering background, and portfolio with our team.
-                  </p>
-                </div>
-
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectApplication('employee')}
-                    className="quote-btn"
-                    aria-pressed={activeForm === 'employee'}
                   >
                     <span>Apply</span>
                     <ArrowRight size={15} />
@@ -300,28 +257,6 @@ export default function CareersPage() {
                 }}
               >
                 Internship Applications
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeForm === 'employee'}
-                onClick={() => {
-                  setActiveForm('employee')
-                  setSubmittedType(null)
-                  setErrorMessage(null)
-                }}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: '999px',
-                  fontSize: '13.5px',
-                  fontWeight: 700,
-                  border: activeForm === 'employee' ? '1.5px solid #65a30d' : '1px solid #cbd5e1',
-                  background: activeForm === 'employee' ? '#ecfccb' : '#ffffff',
-                  color: activeForm === 'employee' ? '#3f6212' : '#475569',
-                  cursor: 'pointer',
-                }}
-              >
-                Employee Applications
               </button>
             </div>
 

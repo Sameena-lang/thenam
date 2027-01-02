@@ -120,9 +120,6 @@ export default async function ServicesPage() {
                 Software development <span className="accent-cyan">services</span> in Chennai for{' '}
                 <span className="accent-lime">business growth.</span>
               </h1>
-              <p className="inner-hero-desc">
-                Explore web and app development, custom AI agents, bespoke business software, workflow automation, mobile apps, and cloud solutions engineered by our team.
-              </p>
               <div className="hero-btn-row" style={{ marginTop: '24px' }}>
                 <Link href="/contact" className="quote-btn">
                   <span>Get a Free Project Quote</span>

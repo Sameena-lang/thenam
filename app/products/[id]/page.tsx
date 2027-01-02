@@ -1,3 +1,4 @@
+
 import { cache } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -749,24 +750,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
             </div>
           </section>
           </div>
-        </div>
 
-        {/* ========================================================
-            WHITE CONTENT SECTION (MATCHING OTHER INNER PAGES)
-            ======================================================== */}
-        <div
-          style={{
-            background: '#ffffff',
-            color: '#0f172a',
-            borderTop: '1px solid #e2e8f0',
-            padding: '72px 0 80px',
-            position: 'relative',
-            zIndex: 2,
-          }}
-        >
-          <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 24px' }}>
           {/* ========================================================
-              DESCRIPTION & FEATURES SPLIT
+              DESCRIPTION & FEATURES SPLIT (FULL-WIDTH LIGHT THEME)
               ======================================================== */}
           <section
             style={{
@@ -851,6 +837,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                           border: '1px solid #e2e8f0',
                           padding: '14px 16px',
                           borderRadius: '12px',
+                          boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)',
                         }}
                       >
                         <div
@@ -884,74 +871,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </div>
               </div>
             </div>
-
-            {/* Verified Features & Supported Technologies Strip */}
-            {(product.featuresList.length > 0 || (seoConfig?.integrations && seoConfig.integrations.length > 0)) && (
-              <div
-                style={{
-                  marginTop: '36px',
-                  paddingTop: '32px',
-                  borderTop: '1px solid #e2e8f0',
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                  gap: '28px',
-                }}
-              >
-                {product.featuresList.length > 0 && (
-                  <div>
-                    <h3 style={{ fontSize: '16.5px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px' }}>
-                      Included Platform Features
-                    </h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
-                      {product.featuresList.map((feat, fIdx) => (
-                        <div key={fIdx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: '#334155' }}>
-                          <CheckCircle2 size={15} style={{ color: '#10b981', flexShrink: 0 }} />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {seoConfig?.integrations && seoConfig.integrations.length > 0 && (
-                  <div>
-                    <h3 style={{ fontSize: '16.5px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px' }}>
-                      Supported Workflows &amp; Technologies
-                    </h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
-                      {seoConfig.integrations.map((item) => (
-                        <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: '#334155' }}>
-                          <CheckCircle2 size={15} style={{ color: '#0284c7', flexShrink: 0 }} />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div style={{ marginTop: '18px' }}>
-                      <Link
-                        href="/contact"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '7px',
-                          fontSize: '13.5px',
-                          fontWeight: 700,
-                          color: '#ffffff',
-                          background: '#0f172a',
-                          padding: '10px 18px',
-                          borderRadius: '10px',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        <span>Request {product.name} Information</span>
-                        <ArrowRight size={14} />
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
           </section>
 
+          <div className="container" style={{ paddingTop: '70px' }}>
           {/* ========================================================
               OTHER PROPRIETARY PLATFORMS
               ======================================================== */}

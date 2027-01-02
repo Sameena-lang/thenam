@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import './collaboration-partners.css'
+import PartnershipModal from './PartnershipModal'
 import {
   ArrowRight,
   GraduationCap,
@@ -131,6 +132,7 @@ const COLLAB_CATEGORIES: CollabLeafCategory[] = [
 
 export default function CollaborationSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [isPartnerModalOpen, setIsPartnerModalOpen] = useState(false)
 
   const collaborators = [
     {
@@ -573,14 +575,23 @@ export default function CollaborationSection() {
           {/* Bottom CTA */}
           <div className="collab-poster-cta-wrap">
             <span className="collab-cta-wing collab-cta-wing-left" aria-hidden="true" />
-            <Link href="/contact?topic=collaboration" className="collab-become-partner-btn">
+            <button
+              type="button"
+              onClick={() => setIsPartnerModalOpen(true)}
+              className="collab-become-partner-btn"
+            >
               <span>Become Our Partner</span>
               <ArrowRight size={17} strokeWidth={2.3} />
-            </Link>
+            </button>
             <span className="collab-cta-wing collab-cta-wing-right" aria-hidden="true" />
           </div>
         </div>
       </section>
+
+      <PartnershipModal
+        isOpen={isPartnerModalOpen}
+        onClose={() => setIsPartnerModalOpen(false)}
+      />
 
       {/* ========================================================
           1B. OUR COLLABORATORS (CLEAN WHITE PARTNER LOGO SECTION)

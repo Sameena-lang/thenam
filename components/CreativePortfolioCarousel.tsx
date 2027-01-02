@@ -90,9 +90,13 @@ const CARDS: PortfolioCard[] = [
 export default function CreativePortfolioCarousel({
   variant = 'section',
   autoPlay = true,
+  showHeading = true,
+  showTeamHeading = false,
 }: {
   variant?: 'section' | 'hero-bg'
   autoPlay?: boolean
+  showHeading?: boolean
+  showTeamHeading?: boolean
 }) {
   const [activeIndex, setActiveIndex] = useState(2) // start with center card (index 2)
   const [isHovered, setIsHovered] = useState(false)
@@ -100,16 +104,18 @@ export default function CreativePortfolioCarousel({
 
   // Auto-play moving effect: moves to the next card every 2.8 seconds
   useEffect(() => {
-    if (!autoPlay || isHovered) return
+    if (!autoPlay) return
 
-    timerRef.current = setInterval(() => {
+    const id = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % CARDS.length)
-    }, 2800)
+    }, 2500)
+    timerRef.current = id
 
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current)
+      clearInterval(id)
+      timerRef.current = null
     }
-  }, [autoPlay, isHovered])
+  }, [autoPlay])
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + CARDS.length) % CARDS.length)
@@ -340,6 +346,45 @@ export default function CreativePortfolioCarousel({
       />
 
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        {showTeamHeading && (
+          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 36px' }}>
+            <span
+              style={{
+                display: 'inline-block',
+                fontSize: '11px',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                letterSpacing: '0.16em',
+                color: '#00c9f2',
+                marginBottom: '10px',
+              }}
+            >
+              MEET THE PEOPLE BEHIND THENAM
+            </span>
+            <h2
+              style={{
+                fontSize: 'clamp(32px, 4.2vw, 48px)',
+                fontWeight: 800,
+                color: '#ffffff',
+                letterSpacing: '-0.03em',
+                lineHeight: 1.15,
+                margin: '0 0 12px',
+              }}
+            >
+              Meet Our Team
+            </h2>
+            <p
+              style={{
+                fontSize: '15px',
+                lineHeight: 1.65,
+                color: '#94a3b8',
+                margin: 0,
+              }}
+            >
+              The creative minds and passionate people driving innovation at Thenam Software Solutions.
+            </p>
+          </div>
+        )}
         {/* ========================================================
             3D COVERFLOW CAROUSEL WITH ARROWS
             ======================================================== */}
@@ -539,6 +584,7 @@ export default function CreativePortfolioCarousel({
         {/* ========================================================
             BADGE, TITLE & SUBTITLE (MATCHING EXACT REFERENCE IMAGE)
             ======================================================== */}
+        {showHeading && (
         <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto' }}>
           {/* Outlined PORTFOLIO Badge */}
           <div
@@ -586,6 +632,7 @@ export default function CreativePortfolioCarousel({
             A showcase of the ideas, designs and digital experiences we&apos;ve created.
           </p>
         </div>
+        )}
       </div>
     </section>
   )
